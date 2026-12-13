@@ -1,6 +1,21 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "jumis-architettura",
   "compatibility_date": "2026-12-12",
-  "pages_build_output_dir": "./dist"
+  "pages_build_output_dir": "./dist",
+  "vars": {
+    "CONTACT_TO_EMAIL": "info@jumisarchitettura.it",
+    "CONTACT_FROM_EMAIL": "noreply@jumisarchitettura.it",
+    "CONTACT_FROM_NAME": "Sito Jumis Architettura",
+    "ALLOWED_ORIGIN": "https://jumisarchitettura.it"
+  },
+  "env": {
+    "preview": {
+      "vars": {
+        "CONTACT_TO_EMAIL": "info@jumisarchitettura.it",
+        "CONTACT_FROM_EMAIL": "noreply@jumisarchitettura.it",
+        "CONTACT_FROM_NAME": "Sito Jumis Architettura"
+      }
+    }
+  }
 }
