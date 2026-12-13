@@ -1,0 +1,6 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jumis-architettura",
+  "compatibility_date": "2026-12-12",
+  "pages_build_output_dir": "./dist"
+}

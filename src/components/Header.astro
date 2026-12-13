@@ -1,0 +1,92 @@
+---
+import LatvianSign from './LatvianSign.astro';
+import { SITE } from '../config/site';
+
+export type NavVariant = 'home' | 'rubriche' | 'project-detail';
+export type ActiveRubrica = 'austras-koks' | 'krupitis' | 'velns' | 'meness';
+
+interface Props {
+  variant?: NavVariant;
+  activeRubrica?: ActiveRubrica;
+  ctaMode?: 'scrivimi' | 'home';
+}
+
+const {
+  variant = 'home',
+  activeRubrica,
+  ctaMode = 'scrivimi',
+} = Astro.props;
+
+const isHome = variant === 'home';
+const rubricheNavLabel = activeRubrica ? 'Rubriche' : 'Menu principale';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href={isHome ? '#top' : '/'} class="brand-link">
+      <LatvianSign name="jumis" size={34} />
+      <span class="wordmark brand-link__wordmark" lang="lv">jumis</span>
+      <span class="brand-link__sub">ARCHITETTURA · MILANO</span>
+    </a>
+
+    {variant === 'home' && (
+      <nav aria-label="Menu principale" class="site-nav">
+        <a href="#servizi">SERVIZI</a>
+        <a href="#progetti">PROGETTI</a>
+        <a href="#rubriche">RUBRICHE</a>
+        <a href="#chi-sono">CHI SONO</a>
+        {SITE.features.enableEnglish && (
+          <span style="color: var(--testo-secondario)">
+            IT · <a href="/en/" lang="en" style="color: var(--testo-secondario)">EN</a>
+          </span>
+        )}
+        <a href="#contatti" class="btn btn--sm btn--verde">SCRIVIMI</a>
+      </nav>
+    )}
+
+    {variant === 'rubriche' && (
+      <nav aria-label={rubricheNavLabel} class="site-nav">
+        <a
+          href="/progetti/"
+          class:list={[{ 'is-active': activeRubrica === 'austras-koks' }]}
+          aria-current={activeRubrica === 'austras-koks' ? 'page' : undefined}
+        >
+          <span lang="lv">AUSTRAS KOKS</span>
+        </a>
+        <a
+          href="/vale-la-spesa/"
+          class:list={[{ 'is-active': activeRubrica === 'krupitis' }]}
+          aria-current={activeRubrica === 'krupitis' ? 'page' : undefined}
+        >
+          <span lang="lv">KRUPĪTIS</span>
+        </a>
+        <a
+          href="/scorciatoie/"
+          class:list={[{ 'is-active': activeRubrica === 'velns' }]}
+          aria-current={activeRubrica === 'velns' ? 'page' : undefined}
+        >
+          <span lang="lv">VELNS</span>
+        </a>
+        <a
+          href="/analisi-di-mercato/"
+          class:list={[{ 'is-active': activeRubrica === 'meness' }]}
+          aria-current={activeRubrica === 'meness' ? 'page' : undefined}
+        >
+          <span lang="lv">MĒNESS</span>
+        </a>
+        {ctaMode === 'home' ? (
+          <a href="/" class="btn btn--sm btn--verde">← HOME</a>
+        ) : (
+          <a href="/#contatti" class="btn btn--sm btn--verde">SCRIVIMI</a>
+        )}
+      </nav>
+    )}
+
+    {variant === 'project-detail' && (
+      <nav aria-label="Progetto" class="site-nav">
+        <a href="/progetti/">← <span lang="lv">AUSTRAS KOKS</span></a>
+        <a href="/#contatti" class="btn btn--sm btn--verde">SCRIVIMI</a>
+      </nav>
+    )}
+  </div>
+</header>

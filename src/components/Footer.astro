@@ -1,0 +1,31 @@
+---
+import LatvianSign from './LatvianSign.astro';
+import { SITE, getArchitectFullTitle } from '../config/site';
+
+interface Props {
+  showBrandMark?: boolean;
+}
+
+const { showBrandMark = true } = Astro.props;
+const architectTitle = getArchitectFullTitle();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    {showBrandMark && (
+      <a
+        href="/"
+        style="display: flex; align-items: center; gap: 12px; color: var(--calcestruzzo); text-decoration: none"
+      >
+        <LatvianSign name="jumis" size={26} />
+        <span class="wordmark" lang="lv" style="font-size: 1.25rem">jumis</span>
+      </a>
+    )}
+    <p>
+      {SITE.name} · {architectTitle} · Ordine degli Architetti di {SITE.ordineCity} n. {SITE.ordineNumber} · P.IVA {SITE.piva}
+    </p>
+    <p>
+      <a href="/privacy/">Privacy</a> · <a href="/cookie/">Cookie</a>
+    </p>
+  </div>
+</footer>

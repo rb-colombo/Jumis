@@ -1,0 +1,454 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface InteriorBlockSlide {
+  code: string;
+  title: string;
+  description: string;
+  mainImage: ImageMetadata;
+  mainAlt: string;
+  moodboardImage: ImageMetadata;
+  moodboardAlt: string;
+  detailImage: ImageMetadata;
+  detailAlt: string;
+}
+
+interface Props {
+  slides: InteriorBlockSlide[];
+}
+
+const { slides } = Astro.props;
+const totalFormatted = String(slides.length).padStart(2, '0');
+---
+
+<div
+  class="block-carousel"
+  data-block-carousel
+  data-total={slides.length}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Blocchi cromatici d'interni"
+>
+  <div class="block-carousel__viewport">
+    <div
+      class="block-carousel__track"
+      data-carousel-track
+      tabindex="0"
+      role="group"
+      aria-label="Slide dei blocchi"
+    >
+      {slides.map((slide, idx) => (
+        <div
+          class="block-slide"
+          data-carousel-slide={idx}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${idx + 1} di ${slides.length}: ${slide.code} — ${slide.title}`}
+        >
+          <div class="block-slide__main">
+            <Picture
+              src={slide.mainImage}
+              formats={['avif', 'webp']}
+              widths={[480, 760, 1067]}
+              sizes="(max-width: 768px) 85vw, 520px"
+              alt={slide.mainAlt}
+              loading="lazy"
+              fetchpriority={idx > 0 ? 'low' : undefined}
+              decoding="async"
+              class="block-slide__img-main"
+            />
+          </div>
+          <div class="block-slide__side">
+            <Picture
+              src={slide.moodboardImage}
+              formats={['avif', 'webp']}
+              widths={[480, 760, 1100]}
+              sizes="(max-width: 768px) 85vw, 520px"
+              alt={slide.moodboardAlt}
+              loading="lazy"
+              fetchpriority={idx > 0 ? 'low' : undefined}
+              decoding="async"
+              class="block-slide__img-mood"
+            />
+            <p class="block-slide__code">{slide.code}</p>
+            <h3 class="block-slide__title">{slide.title}</h3>
+            <p class="block-slide__desc">{slide.description}</p>
+            <div style="margin-top: auto">
+              <Picture
+                src={slide.detailImage}
+                formats={['avif', 'webp']}
+                widths={[480, 760, 1080]}
+                sizes="(max-width: 768px) 85vw, 520px"
+                alt={slide.detailAlt}
+                loading="lazy"
+                fetchpriority={idx > 0 ? 'low' : undefined}
+                decoding="async"
+                class="block-slide__img-det"
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block-carousel__controls">
+    <button
+      type="button"
+      data-carousel-dir="-1"
+      aria-label="Blocco precedente"
+      disabled={slides.length > 0}
+      class="block-carousel__btn"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="square"
+        aria-hidden="true"
+      >
+        <polyline points="15,6 9,12 15,18" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-carousel-dir="1"
+      aria-label="Blocco successivo"
+      disabled={slides.length <= 1}
+      class="block-carousel__btn"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="square"
+        aria-hidden="true"
+      >
+        <polyline points="9,6 15,12 9,18" />
+      </svg>
+    </button>
+    <span
+      data-carousel-count
+      class="block-carousel__count"
+      aria-hidden="true"
+    >
+      01 / {totalFormatted}
+    </span>
+    <p
+      data-carousel-status
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="sr-only"
+    ></p>
+  </div>
+</div>
+
+<script>
+  function initBlockCarousels() {
+    document.querySelectorAll<HTMLElement>('[data-block-carousel]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const total = Number(root.dataset.total || '1');
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      const count = root.querySelector<HTMLElement>('[data-carousel-count]');
+      const statusRegion = root.querySelector<HTMLElement>('[data-carousel-status]');
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-dir="-1"]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-dir="1"]');
+      const slides = Array.from(
+        root.querySelectorAll<HTMLElement>('[data-carousel-slide]')
+      );
+      if (!track || !count || slides.length === 0) return;
+
+      const supportsScrollEnd = 'onscrollend' in HTMLElement.prototype;
+      let visualIndex = 0;
+      let settledIndex = 0;
+      let pendingIndex: number | null = null;
+      let pendingStartLeft: number | null = null;
+      let settleTimer: number | undefined;
+      let rafPending = false;
+      const pad = (n: number) => String(n).padStart(2, '0');
+
+      const syncVisualCount = (idx: number) => {
+        if (idx === visualIndex) return;
+        visualIndex = idx;
+        count.textContent = `${pad(idx + 1)} / ${pad(total)}`;
+      };
+
+      const syncBoundaryButtons = (idx: number) => {
+        const atStart = idx <= 0;
+        const atEnd = idx >= total - 1;
+        const activeEl = document.activeElement;
+
+        if (prevBtn) {
+          const hadFocus = activeEl === prevBtn;
+          prevBtn.disabled = atStart;
+          if (atStart && hadFocus && nextBtn && !atEnd) {
+            nextBtn.focus();
+          }
+        }
+        if (nextBtn) {
+          const hadFocus = activeEl === nextBtn;
+          nextBtn.disabled = atEnd;
+          if (atEnd && hadFocus && prevBtn && !atStart) {
+            prevBtn.focus();
+          }
+        }
+      };
+
+      const findNearestSlideIndex = (): number => {
+        const scrollLeft = track.scrollLeft;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((sl, idx) => {
+          const offset = sl.offsetLeft - track.offsetLeft;
+          const dist = Math.abs(offset - scrollLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+        return bestIdx;
+      };
+
+      const onSettle = () => {
+        window.clearTimeout(settleTimer);
+        // Ignore a stale scrollend firing at the exact start position before a newly requested scroll moves
+        if (
+          pendingIndex !== null &&
+          pendingStartLeft !== null &&
+          Math.abs(track.scrollLeft - pendingStartLeft) < 1 &&
+          findNearestSlideIndex() !== pendingIndex
+        ) {
+          return;
+        }
+
+        pendingIndex = null;
+        pendingStartLeft = null;
+        const settled = findNearestSlideIndex();
+        syncVisualCount(settled);
+        syncBoundaryButtons(settled);
+
+        if (settled !== settledIndex) {
+          settledIndex = settled;
+          if (statusRegion) {
+            const label =
+              slides[settled]?.getAttribute('aria-label') ||
+              `${settled + 1} di ${total}`;
+            statusRegion.textContent = `Blocco ${label}`;
+          }
+        }
+      };
+
+      // Initial button state sync on load (keeping polite live region empty until user-initiated settle)
+      const initialIdx = findNearestSlideIndex();
+      visualIndex = initialIdx;
+      settledIndex = initialIdx;
+      count.textContent = `${pad(initialIdx + 1)} / ${pad(total)}`;
+      syncBoundaryButtons(initialIdx);
+
+      if (supportsScrollEnd) {
+        track.addEventListener('scrollend', onSettle, { passive: true });
+      }
+
+      track.addEventListener(
+        'scroll',
+        () => {
+          if (!supportsScrollEnd) {
+            window.clearTimeout(settleTimer);
+            settleTimer = window.setTimeout(onSettle, 180);
+          }
+
+          if (pendingIndex !== null || rafPending) return;
+          rafPending = true;
+          window.requestAnimationFrame(() => {
+            rafPending = false;
+            if (pendingIndex !== null) return;
+            syncVisualCount(findNearestSlideIndex());
+          });
+        },
+        { passive: true }
+      );
+
+      root.querySelectorAll<HTMLButtonElement>('[data-carousel-dir]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.carouselDir || '0');
+          const base = pendingIndex !== null ? pendingIndex : findNearestSlideIndex();
+          const next = Math.max(0, Math.min(total - 1, base + delta));
+          const targetSlide = slides[next];
+          if (!targetSlide || next === base) return;
+
+          const targetLeft = targetSlide.offsetLeft - track.offsetLeft;
+          const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+
+          pendingIndex = next;
+          pendingStartLeft = track.scrollLeft;
+          syncVisualCount(next);
+
+          if (Math.abs(track.scrollLeft - targetLeft) < 1 || reducedMotion) {
+            track.scrollTo({ left: targetLeft, behavior: 'auto' });
+            onSettle();
+            return;
+          }
+
+          track.scrollTo({
+            left: targetLeft,
+            behavior: 'smooth',
+          });
+
+          if (!supportsScrollEnd) {
+            window.clearTimeout(settleTimer);
+            settleTimer = window.setTimeout(onSettle, 420);
+          }
+        });
+      });
+    });
+  }
+
+  initBlockCarousels();
+</script>
+
+<style>
+  .block-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .block-carousel__viewport {
+    position: relative;
+  }
+
+  .block-carousel__track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: thin;
+    padding-bottom: 8px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .block-carousel__track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .block-slide {
+    flex: 0 0 80%;
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--bianco);
+    padding: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .block-slide {
+      flex: 0 0 88%;
+    }
+  }
+
+  .block-slide__main {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .block-slide__side {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .block-slide :global(img.block-slide__img-main) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .block-slide :global(img.block-slide__img-mood) {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .block-slide :global(img.block-slide__img-det) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .block-slide__code {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
+    color: var(--verde);
+  }
+
+  .block-slide__title {
+    font-size: 2.125rem;
+    line-height: 1.05;
+  }
+
+  .block-slide__desc {
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--testo);
+    text-wrap: pretty;
+  }
+
+  .block-carousel__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .block-carousel__btn {
+    cursor: pointer;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--grafite);
+    background: var(--bianco);
+    color: var(--grafite);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+
+  .block-carousel__btn:hover:not(:disabled) {
+    background: var(--grafite);
+    color: var(--bianco);
+  }
+
+  .block-carousel__btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .block-carousel__count {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    margin-left: 8px;
+  }
+</style>

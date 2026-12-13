@@ -1,0 +1,129 @@
+{
+  "series": "krupitis",
+  "episode": "01",
+  "slug": "serramenti-nuovi",
+  "status": "published",
+  "title": "Serramenti nuovi.",
+  "listTitle": "Serramenti nuovi",
+  "featuredTeaser": "Le finestre nuove non si ripagano in bolletta. Si ripagano alla prima visita.",
+  "detail": {
+    "seoTitle": "Serramenti nuovi · Krupītis 01 · Jumis Architettura",
+    "seoDescription": "Serramenti nuovi: quanto costano davvero a Milano, dove sta il ritorno, bonus 2026 ed errori da evitare. Krupītis 01, Jumis Architettura.",
+    "seriesEyebrow": "KRUPĪTIS · VALE LA SPESA? · EPISODIO 01",
+    "headingHtml": "Serramenti <span class=\"kw-rovere\">nuovi</span>.",
+    "lead": "Le finestre nuove non si ripagano in bolletta. Si ripagano alla prima visita.",
+    "meta": [
+      { "label": "PER", "value": "Chi affitta o vende a Milano" },
+      { "label": "COSTI", "value": "Cantieri Jumis, novembre 2026" },
+      { "label": "BONUS", "value": "Detrazioni 2026" },
+      { "label": "ZONA", "value": "Milano" }
+    ],
+    "sections": [
+      {
+        "type": "kpis",
+        "bg": "calcestruzzo",
+        "items": [
+          { "value": "550–1.100 €", "label": "AL M², FORNITURA E POSA A REGOLA D'ARTE", "tone": "grafite" },
+          { "value": "36% · 50%", "label": "DETRAZIONE 2026: ALTRI IMMOBILI · ABITAZIONE PRINCIPALE", "tone": "grafite" },
+          { "value": "≈ 40%", "label": "DEL COSTO NETTO COPERTO DA UN MESE DI SFITTO EVITATO", "tone": "verde" },
+          { "value": "+25%", "label": "PREZZO CHIESTO DALLE CLASSI MIGLIORI RISPETTO ALLA G", "tone": "grafite" }
+        ]
+      },
+      {
+        "type": "intro-sign",
+        "bg": "bianco",
+        "eyebrow": "PERCHÉ KRUPĪTIS",
+        "headingHtml": "Il rospo che sa <span class=\"kw-terracotta\">dove spendere</span>.",
+        "sign": "krupitis",
+        "paragraphs": [
+          "Krupītis, si legge krù-pii-tis, è il rospo dei segni lettoni: conoscenza e saggezza, il valore che non si vede subito.",
+          "In questa linea prendo un intervento alla volta e rispondo a una sola domanda: per chi affitta o vende casa a Milano, vale la spesa? Con quello che costa, quello che rende e gli errori da evitare. Si parte dai serramenti."
+        ]
+      },
+      {
+        "type": "split-bullets",
+        "bg": "calcestruzzo",
+        "eyebrow": "PERCHÉ CONTANO",
+        "headingHtml": "Quello che si sente <span class=\"kw-navy\">nei primi cinque minuti</span>.",
+        "bullets": [
+          "A Milano, in zona climatica E, l'ecobonus chiede finestre con trasmittanza fino a 1,30 W/m²K: passa molto meno calore di un vecchio vetro singolo.",
+          "Silenzio, niente spifferi, niente condensa: è la differenza che chi visita sente nei primi cinque minuti.",
+          "Spesso aiutano a salire di classe energetica, e la classe pesa sul prezzo: secondo Banca d'Italia le case nelle quattro classi migliori chiedono in media circa il 25% in più di quelle in classe G."
+        ]
+      },
+      {
+        "type": "split-kv",
+        "bg": "bianco",
+        "eyebrow": "QUANTO COSTANO DAVVERO",
+        "headingHtml": "I nostri costi, <span class=\"kw-terracotta\">novembre 2026</span>.",
+        "lead": "Il materiale da bricocenter e un lavoro fatto in sicurezza, in regola e posato a regola d'arte sono due costi diversi. Il prezzo sale con il materiale (PVC, legno, legno-alluminio, acciaio), il vetro e il colore, e un serramento da solo costa più al m² di dieci.",
+        "rows": [
+          { "key": "SOLO FORNITURA", "value": "400–500 € al m², entry level" },
+          { "key": "FORNITURA E POSA", "value": "550–1.100 € al m², a regola d'arte" },
+          { "key": "PORTA BLINDATA", "value": "1.100–1.500 €, con posa e smaltimento della vecchia" },
+          { "key": "BILOCALE 55 M²", "value": "5 finestre, circa 9 m²: 5.000–9.900 €" },
+          { "key": "NETTO AL 36%", "value": "3.200–6.300 € · casa affittata o seconda casa" },
+          { "key": "NETTO AL 50%", "value": "2.500–5.000 € · abitazione principale" }
+        ]
+      },
+      {
+        "type": "split-chart",
+        "bg": "calcestruzzo",
+        "eyebrow": "DOVE STA IL RITORNO",
+        "headingHtml": "Non è <span class=\"kw-verde\">in bolletta</span>.",
+        "lead": "Solo in bolletta il ritorno è lento, e in un affitto lungo il risparmio va all'inquilino. Il ritorno vero è altrove: un mese di sfitto evitato vale circa il 40% del netto; 50 € in più di canone al mese lo ripagano in poco più di 5 anni.",
+        "chartHeading": "ANNI PER RIPAGARE 3.200 € NETTI (FASCIA ENTRY LEVEL)",
+        "chartRows": [
+          { "label": "Solo bolletta", "valueLabel": "13–21 anni", "widthPercent": 95.5, "tone": "grafite" },
+          { "label": "+50 € di canone", "valueLabel": "5,3 anni", "widthPercent": 24.1, "tone": "verde", "emphasize": true }
+        ],
+        "chartCaption": "In fascia alta i tempi raddoppiano. Elaborazione Jumis su costi Jumis e affitti idealista, III trim. 2026."
+      },
+      {
+        "type": "split-bullets",
+        "bg": "bianco",
+        "eyebrow": "BONUS E PRATICHE",
+        "headingHtml": "Si sceglie <span class=\"kw-navy\">prima dell'ordine</span>.",
+        "bullets": [
+          "Nel 2026 la detrazione è al 50% sull'abitazione principale e al 36% sugli altri immobili, in 10 anni. Per il 2027 la legge in vigore dice 36% e 30%; la manovra in discussione propone di restare a 50% e 36%.",
+          "Ecobonus o bonus ristrutturazione: si sceglie prima dell'ordine, perché requisiti e documenti cambiano.",
+          "Entro 90 giorni dalla fine dei lavori serve la comunicazione all'ENEA.",
+          "Con la stessa tipologia di serramento è edilizia libera; se cambia l'aspetto della facciata, prima regolamento di condominio e verifica in Comune."
+        ]
+      },
+      {
+        "type": "split-numbered",
+        "bg": "calcestruzzo",
+        "eyebrow": "GLI ERRORI CHE VEDO PIÙ SPESSO",
+        "headingHtml": "Quattro errori <span class=\"kw-terracotta\">da evitare</span>.",
+        "accent": "terracotta",
+        "items": [
+          "Confrontare il prezzo da bricocenter con un lavoro in regola e posato a regola d'arte.",
+          "Guardare il serramento e non la posa.",
+          "Dimenticare il cassonetto della tapparella.",
+          "Pagare senza bonifico parlante e perdere la detrazione."
+        ]
+      },
+      {
+        "type": "takeaway",
+        "bg": "grafite",
+        "eyebrow": "IN SINTESI",
+        "statementHtml": "I serramenti non sono una spesa da bolletta. Sono una spesa da <span class=\"kw-rovere\">annuncio, da visita e da perizia</span>.",
+        "disclaimer": "Le detrazioni dipendono dalla situazione di ciascuno: per il tuo caso, sentiti con il commercialista.",
+        "nextTeaser": "NEL PROSSIMO EPISODIO · IL BOILER, TENERLO O CAMBIARLO?"
+      },
+      {
+        "type": "sources",
+        "bg": "bianco",
+        "eyebrow": "FONTI",
+        "items": [
+          { "text": "Legge 199/2025, Bilancio 2026 (detrazioni 2026)" },
+          { "text": "ENEA, vademecum serramenti e infissi, 2026" },
+          { "text": "Banca d'Italia, Questioni di Economia e Finanza n. 818, 2023" },
+          { "text": "idealista, affitti a Milano, III trimestre 2026" },
+          { "text": "Costi di fornitura e posa: cantieri Jumis Architettura, novembre 2026" }
+        ]
+      }
+    ]
+  }
+}

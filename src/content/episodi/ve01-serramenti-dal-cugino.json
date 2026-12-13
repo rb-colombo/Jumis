@@ -1,0 +1,206 @@
+{
+  "series": "velns",
+  "episode": "01",
+  "slug": "serramenti-dal-cugino",
+  "status": "published",
+  "title": "«I serramenti li monta uno che conosco.»",
+  "listTitle": "«I serramenti li monta uno che conosco»",
+  "featuredTeaser": "Un cantiere in provincia, posatori non in regola, un controllo. Il risparmio è costato 440 € in più, prima di sanzioni e cantiere fermo.",
+  "featuredCover": "../../assets/img/ve01_ig_01.jpg",
+  "featuredCoverAlt": "Copertina del post: «I serramenti li monta uno che conosco.»",
+  "detail": {
+    "seoTitle": "I serramenti li monta uno che conosco · Velns 01 · Jumis Architettura",
+    "seoDescription": "I serramenti li monta uno che conosco: posatori non in regola, sanzioni, responsabilità del committente e il conto vero. Velns 01, Jumis Architettura.",
+    "seriesEyebrow": "VELNS · EH, MA MIO CUGGINO… · EPISODIO 01",
+    "headingHtml": "«I serramenti li monta uno che <span class=\"kw-rovere\">conosco</span>.»",
+    "lead": "Serramenti posati da chi non era in regola: cosa è successo, cosa dice la legge, quanto è costato davvero.",
+    "heroCallout": {
+      "value": "+440 €",
+      "caption": "QUANTO COSTA IN PIÙ IL RISPARMIO, PRIMA DI SANZIONI E CANTIERE FERMO"
+    },
+    "meta": [
+      { "label": "ZONA", "value": "Un cantiere in provincia" },
+      { "label": "CASO", "value": "Reale, senza nomi" },
+      { "label": "NORME", "value": "Verificate il 10/11/2026" },
+      { "label": "RUOLO", "value": "Consulente esterno" }
+    ],
+    "sections": [
+      {
+        "type": "intro-sign",
+        "bg": "bianco",
+        "eyebrow": "LA NUOVA LINEA",
+        "headingHtml": "Il diavolo <span class=\"kw-navy\">tonto</span>.",
+        "sign": "auseklis",
+        "paragraphs": [
+          "Nei racconti lettoni Velns è il diavolo che prova a ingannare tutti. Ma è tonto: alla fine vince sempre chi è più furbo.",
+          "Il suo segno è l'Auseklis, la stella del mattino a otto punte: la luce che vince il buio e protegge dal diavolo tentatore, quello che sussurra «tanto risparmi».",
+          "In questa linea racconto le scorciatoie che sembrano un risparmio e costano di più. Storie vere, senza nomi."
+        ]
+      },
+      {
+        "type": "split-steps-or-kpis",
+        "bg": "calcestruzzo",
+        "eyebrow": "IL CASO",
+        "headingHtml": "«Li monta <span class=\"kw-terracotta\">uno che conosco</span>».",
+        "paragraphs": [
+          "Una ristrutturazione in provincia. Per risparmiare sulle parcelle, i clienti fanno tutto da soli: niente direttore dei lavori, nessun tecnico incaricato del cantiere.",
+          "Il preventivo dei serramenti sembra caro e cercano un'alternativa. L'offerta più bassa arriva da un'altra ditta, che manda a posare operai in subappalto."
+        ],
+        "mutedNote": "Io seguivo il lavoro solo come consulente esterno, senza incarico di direzione lavori né di gestione del cantiere.",
+        "steps": [
+          { "num": "01", "title": "Nessun tecnico, per risparmiare" },
+          { "num": "02", "title": "Il preventivo sembra caro" },
+          { "num": "03", "title": "L'alternativa costa meno" },
+          { "num": "04", "title": "I posatori in subappalto" }
+        ]
+      },
+      {
+        "type": "split-kv",
+        "bg": "grafite",
+        "eyebrow": "IL CONTROLLO",
+        "headingHtml": "Poi arriva <span class=\"kw-rovere\">il controllo</span>.",
+        "lead": "A lavori avviati arriva un controllo in cantiere. Nessuno aveva chiesto i documenti a chi stava montando le finestre.",
+        "rows": [
+          { "key": "POSATORI", "value": "In subappalto e non in regola" },
+          { "key": "CANTIERE", "value": "Fermo, con sanzioni" },
+          { "key": "TEMPI", "value": "Settimane perse, consegna spostata" },
+          { "key": "VERIFICHE", "value": "Tutte in capo ai clienti: nessun tecnico incaricato" },
+          { "key": "RISPARMIO", "value": "Evaporato" }
+        ]
+      },
+      {
+        "type": "split-steps-or-kpis",
+        "bg": "bianco",
+        "eyebrow": "COSA DICE LA LEGGE · L'IMPRESA",
+        "headingHtml": "Per l'impresa, <span class=\"kw-terracotta\">il cantiere si ferma</span>.",
+        "paragraphs": [
+          "Le prime conseguenze toccano chi fa lavorare gli operai: il cantiere resta fermo finché non è tutto in regola."
+        ],
+        "kpis": [
+          {
+            "value": "10%",
+            "label": "DEI LAVORATORI IN NERO BASTA PER SOSPENDERE L'ATTIVITÀ. RIPARTE CON LA REGOLARIZZAZIONE E 2.500 € (5.000 € OLTRE CINQUE LAVORATORI)",
+            "tone": "grafite"
+          },
+          {
+            "value": "11.700 €",
+            "label": "MAXISANZIONE MASSIMA PER OGNI LAVORATORE IN NERO NEL PRIMO MESE; LA MINIMA È 1.950 €",
+            "tone": "grafite"
+          },
+          {
+            "value": "6.000 €",
+            "label": "MINIMO PER CHI LAVORA SENZA PATENTE A CREDITI: IL 10% DEL VALORE DEI LAVORI, PIÙ L'ALLONTANAMENTO DAL CANTIERE",
+            "tone": "terracotta"
+          }
+        ],
+        "footnote": "D.LGS. 81/2008, ARTT. 14 E 27 · DL 12/2002, ART. 3, MOD. DL 19/2024"
+      },
+      {
+        "type": "split-kv",
+        "bg": "calcestruzzo",
+        "eyebrow": "COSA DICE LA LEGGE · IL COMMITTENTE",
+        "headingHtml": "Anche chi paga <span class=\"kw-navy\">risponde</span>.",
+        "lead": "Il committente è chi paga i lavori. Se non incarica un tecnico, le verifiche sulle imprese restano tutte a lui.",
+        "rows": [
+          { "key": "VERIFICA", "value": "Patente a crediti, idoneità e DURC di chi lavora, anche in subappalto" },
+          { "key": "PATENTE NON VERIFICATA", "value": "Da 711,92 a 2.562,91 €" },
+          { "key": "PIÙ IMPRESE", "value": "Anche in tempi diversi: coordinatore per l'esecuzione e piano di sicurezza" },
+          { "key": "TITOLO EDILIZIO", "value": "Sospeso se mancano piano, notifica o DURC" },
+          { "key": "DETRAZIONI", "value": "Solo con fattura e bonifico parlante: un pagamento in nero le cancella" }
+        ]
+      },
+      {
+        "type": "cost-comparison",
+        "bg": "calcestruzzo",
+        "eyebrow": "IL CONTO · SERRAMENTI DA CIRCA 4.000 €",
+        "headingHtml": "Il risparmio <span class=\"kw-verde\">che evapora</span>.",
+        "lead": "Lo stesso lavoro, pagato in regola e pagato in nero. Le parcelle risparmiate non entrano nel conto.",
+        "compliantCard": {
+          "tag": "IN REGOLA",
+          "lines": [
+            { "label": "Serramenti posati", "amount": "4.000 €" },
+            { "label": "Detrazione 36%", "amount": "− 1.440 €" }
+          ],
+          "netLabel": "COSTO NETTO",
+          "netAmount": "2.560 €"
+        },
+        "informalCard": {
+          "tag": "IN NERO",
+          "lines": [
+            { "label": "Stessa fornitura, −25%", "amount": "3.000 €" },
+            { "label": "Detrazione", "amount": "0 €" }
+          ],
+          "netLabel": "COSTO NETTO",
+          "netAmount": "3.000 €"
+        },
+        "deltaCard": {
+          "amount": "+440 €",
+          "caption": "PRIMA DI SANZIONI E SETTIMANE DI CANTIERE FERMO"
+        },
+        "footnote": "Serramenti da circa 4.000 €, come nel caso raccontato; offerta in nero ipotizzata del 25% più bassa. Detrazione 2026 al 36% per immobili diversi dall'abitazione principale, solo con fattura e bonifico parlante."
+      },
+      {
+        "type": "split-numbered",
+        "bg": "bianco",
+        "eyebrow": "COSA FARE INVECE",
+        "headingHtml": "Quattro domande <span class=\"kw-verde\">prima di firmare</span>.",
+        "lead": "Bastano quattro domande prima di firmare un preventivo. Oppure un tecnico incaricato che le faccia per te.",
+        "accent": "verde",
+        "items": [
+          "Hai la patente a crediti? Mi mandi DURC e visura camerale?",
+          "Chi posa davvero? C'è un subappalto? Scriviamolo.",
+          "Pago con bonifico parlante: mi fai fattura?",
+          "Entra una seconda impresa: serve il coordinatore?"
+        ]
+      },
+      {
+        "type": "takeaway",
+        "bg": "grafite",
+        "eyebrow": "LA DOMANDA PER TE",
+        "statementHtml": "E tu, ti sei mai fatto mostrare la <span class=\"kw-rovere\">patente a crediti</span> di chi entrava in casa tua?",
+        "disclaimer": "Non è una consulenza legale: per il tuo caso senti un professionista. Norme verificate il 10 novembre 2026.",
+        "nextTeaser": "NEL PROSSIMO EPISODIO · «NON PREOCCUPARTI, LA FATTURA TE LA FA»"
+      },
+      {
+        "type": "sources",
+        "bg": "calcestruzzo",
+        "eyebrow": "DOVE STA SCRITTO",
+        "items": [
+          {
+            "text": "Sospensione dell'attività: D.Lgs. 81/2008, art. 14",
+            "url": "https://tussl.it/titolo-i-principi-comuni/capo-ii-sistema-istituzionale/art-14"
+          },
+          {
+            "text": "Maxisanzione per lavoro nero: DL 12/2002, art. 3, mod. DL 19/2024; INL, nota del 13 marzo 2024",
+            "url": "https://www.ispettorato.gov.it/files/2024/03/INL-nota-13-marzo-2024-novita-decreto-19-2024.pdf"
+          },
+          {
+            "text": "Patente a crediti: D.Lgs. 81/2008, art. 27; ANCE, chiarimenti sul regime sanzionatorio, dicembre 2024",
+            "url": "https://ance.it/2024/12/chiarimenti-sul-regime-sanzionatorio-della-patente-a-crediti-2"
+          },
+          {
+            "text": "Obblighi del committente: D.Lgs. 81/2008, art. 90",
+            "url": "https://www.codiceappalti.it/dlgs_81_2008/art__90__obblighi_del_committente_o_del_responsabile_dei_lavori/5085"
+          },
+          {
+            "text": "Detrazioni: Agenzia delle Entrate, guida Ristrutturazioni edilizie, edizione 2026 (via ANCE)",
+            "url": "https://ance.it/2026/02/guida-ristrutturazioni-edilizie-le-agevolazioni-fiscali-edizione-2026/?print=pdf"
+          }
+        ]
+      },
+      {
+        "type": "ig-slides",
+        "slides": [
+          { "image": "../../assets/img/ve01_ig_01.jpg", "alt": "Velns 01, slide 1 di 8" },
+          { "image": "../../assets/img/ve01_ig_02.jpg", "alt": "Velns 01, slide 2 di 8" },
+          { "image": "../../assets/img/ve01_ig_03.jpg", "alt": "Velns 01, slide 3 di 8" },
+          { "image": "../../assets/img/ve01_ig_04.jpg", "alt": "Velns 01, slide 4 di 8" },
+          { "image": "../../assets/img/ve01_ig_05.jpg", "alt": "Velns 01, slide 5 di 8" },
+          { "image": "../../assets/img/ve01_ig_06.jpg", "alt": "Velns 01, slide 6 di 8" },
+          { "image": "../../assets/img/ve01_ig_07.jpg", "alt": "Velns 01, slide 7 di 8" },
+          { "image": "../../assets/img/ve01_ig_08.jpg", "alt": "Velns 01, slide 8 di 8" }
+        ]
+      }
+    ]
+  }
+}

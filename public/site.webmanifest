@@ -1,0 +1,36 @@
+{
+  "name": "Jumis Architettura · Milano",
+  "short_name": "Jumis",
+  "description": "Ristrutturazioni e valorizzazioni di appartamenti a Milano. Progetto, pratiche edilizie e catastali, APE e direzione lavori.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E6E3DD",
+  "theme_color": "#1A1A18",
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

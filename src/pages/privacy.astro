@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, getArchitectFullTitle } from '../config/site';
+
+const titolare = `${SITE.name} · ${getArchitectFullTitle()}`;
+---
+
+<BaseLayout
+  title="Informativa Privacy · Jumis Architettura"
+  description="Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR) per il sito jumisarchitettura.it."
+  navVariant="rubriche"
+  navCtaMode="home"
+  showContactBanner={false}
+  showFooterBrand={true}
+>
+  <section class="section-grafite theme-dark">
+    <div class="container" style="padding-top: 72px; padding-bottom: 64px">
+      <p class="occhiello" style="margin-bottom: 16px">DOCUMENTAZIONE LEGALE · GDPR</p>
+      <h1>
+        Informativa <span class="kw-rovere">privacy</span>.
+      </h1>
+      <p style="margin-top: 20px; font-size: 1.25rem; line-height: 1.55; max-width: 680px; color: var(--testo-su-scuro); text-wrap: pretty">
+        Ai sensi dell'art. 13 del Regolamento (UE) 2016/679 relativo alla protezione dei dati personali.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px; max-width: 960px; margin-left: 0">
+      <div class="kv-table">
+        <div class="kv-row">
+          <span class="kv-row__key">TITOLARE</span>
+          <span class="kv-row__val">
+            {titolare} · Ordine degli Architetti di {SITE.ordineCity} n. {SITE.ordineNumber} · P.IVA {SITE.piva}
+          </span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__key">CONTATTO PRIVACY</span>
+          <span class="kv-row__val">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__key">AGGIORNAMENTO</span>
+          <span class="kv-row__val">Dicembre 2026</span>
+        </div>
+      </div>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">1. Quali dati raccogliamo</h2>
+        <p class="body-lg">
+          La navigazione sul sito <strong>{SITE.domain}</strong> avviene senza registrazione e senza cookie di profilazione. Trattiamo esclusivamente:
+        </p>
+        <ul class="diamond-list" role="list">
+          <li>
+            <strong>Dati forniti volontariamente nel modulo contatti o via email</strong>: nome e cognome, indirizzo email, eventuale recapito telefonico e contenuto del messaggio relativo all'immobile o alla richiesta professionale.
+          </li>
+          <li>
+            <strong>Dati tecnici di navigazione e sicurezza</strong>: indirizzo IP, user-agent e log tecnici strettamente necessari all'erogazione sicura delle pagine statiche e alla protezione anti-abuso del modulo di contatto tramite la rete CDN di Cloudflare.
+          </li>
+        </ul>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">2. Finalità e base giuridica</h2>
+        <ul class="diamond-list" role="list">
+          <li>
+            <strong>Riscontro alle richieste di contatto o sopralluogo</strong>: esecuzione di misure precontrattuali adottate su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR) e consenso espresso all'atto dell'invio del modulo.
+          </li>
+          <li>
+            <strong>Sicurezza informatica e prevenzione spam</strong>: legittimo interesse del Titolare a proteggere il sito e la casella professionale da invii automatizzati abusivi (art. 6, par. 1, lett. f GDPR).
+          </li>
+          <li>
+            <strong>Adempimenti fiscali, deontologici o di legge</strong>: solo qualora al contatto segua un incarico professionale (art. 6, par. 1, lett. c GDPR).
+          </li>
+        </ul>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">3. Modalità di trattamento e destinatari</h2>
+        <p class="body-lg">
+          I messaggi inviati tramite il modulo web non vengono archiviati in un database sul sito: vengono validati e inoltrati tramite connessione cifrata (TLS) direttamente alla casella email professionale del Titolare mediante un servizio di recapito transazionale con data center nell'Unione Europea (fornitore operante quale Responsabile del trattamento ex art. 28 GDPR), oltre all'infrastruttura edge di distribuzione contenuti (Cloudflare, Inc., aderente all'EU-U.S. Data Privacy Framework e alle Clausole Contrattuali Standard UE).
+        </p>
+        <p class="body-lg">
+          I caratteri tipografici del sito sono ospitati direttamente sul dominio del sito, evitando connessioni automatiche verso server di terze parti durante la lettura delle pagine.
+        </p>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">4. Tempi di conservazione</h2>
+        <p class="body-lg">
+          Le richieste di informazioni a cui non segue un incarico professionale vengono conservate nella corrispondenza dello studio per il tempo necessario a fornire riscontro e comunque non oltre 24 mesi dall'ultimo contatto utile, salvo diversi obblighi di legge.
+        </p>
+      </article>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">5. Diritti dell'interessato</h2>
+        <p class="body-lg">
+          Ai sensi degli artt. 15–22 del GDPR puoi chiedere in qualsiasi momento l'accesso ai tuoi dati personali, la rettifica, la cancellazione, la limitazione o l'opposizione al trattamento scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

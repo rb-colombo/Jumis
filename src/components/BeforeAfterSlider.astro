@@ -1,0 +1,537 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface ComparisonPairInput {
+  label: string;
+  preImage: ImageMetadata;
+  postImage: ImageMetadata;
+  altPre: string;
+  altPost: string;
+  desc?: string;
+  ratio: string;
+  maxWidth?: string;
+  leftLegend?: string;
+}
+
+interface Props {
+  id: string;
+  pairs: ComparisonPairInput[];
+  theme?: 'dark' | 'light';
+  framed?: boolean;
+  groupLabel: string;
+  rangeLabel: string;
+  eyebrow?: string;
+  headingHtml?: string;
+  preserveSplitOnSwitch?: boolean;
+}
+
+const {
+  id,
+  pairs,
+  theme = 'dark',
+  framed = false,
+  groupLabel,
+  rangeLabel,
+  eyebrow,
+  headingHtml,
+  preserveSplitOnSwitch = false,
+} = Astro.props;
+
+function computeResponsiveWidths(meta: ImageMetadata): number[] {
+  const candidates = [480, 800, 1200].filter((w) => w < meta.width);
+  candidates.push(meta.width);
+  return Array.from(new Set(candidates)).sort((a, b) => a - b);
+}
+
+const processedPairs = await Promise.all(
+  pairs.map(async (p) => {
+    const preWidths = computeResponsiveWidths(p.preImage);
+    const postWidths = computeResponsiveWidths(p.postImage);
+
+    const [preAvif, preWebp, postAvif, postWebp] = await Promise.all([
+      getImage({ src: p.preImage, widths: preWidths, format: 'avif', quality: 78 }),
+      getImage({ src: p.preImage, widths: preWidths, format: 'webp', quality: 82 }),
+      getImage({ src: p.postImage, widths: postWidths, format: 'avif', quality: 78 }),
+      getImage({ src: p.postImage, widths: postWidths, format: 'webp', quality: 82 }),
+    ]);
+
+    const sizes =
+      p.maxWidth && p.maxWidth.endsWith('px')
+        ? `(max-width: 768px) 100vw, ${p.maxWidth}`
+        : '(max-width: 1280px) 100vw, 1216px';
+
+    return {
+      label: p.label,
+      preSrc: preWebp.src,
+      preAvifSrcSet: preAvif.srcSet.attribute || preAvif.src,
+      preWebpSrcSet: preWebp.srcSet.attribute || preWebp.src,
+      preWidth: Number(preWebp.attributes.width) || p.preImage.width,
+      preHeight: Number(preWebp.attributes.height) || p.preImage.height,
+      postSrc: postWebp.src,
+      postAvifSrcSet: postAvif.srcSet.attribute || postAvif.src,
+      postWebpSrcSet: postWebp.srcSet.attribute || postWebp.src,
+      postWidth: Number(postWebp.attributes.width) || p.postImage.width,
+      postHeight: Number(postWebp.attributes.height) || p.postImage.height,
+      sizes,
+      altPre: p.altPre,
+      altPost: p.altPost,
+      desc: p.desc ?? '',
+      ratio: p.ratio,
+      maxWidth: p.maxWidth ?? '100%',
+      leftLegend: p.leftLegend ?? '← PRIMA',
+    };
+  })
+);
+
+const first = processedPairs[0];
+const hasDescriptions = processedPairs.some((p) => Boolean(p.desc));
+const initialLeftClean = first.leftLegend.replace(/^←\s*/, '').toLowerCase();
+---
+
+<div
+  class:list={['ba-widget', `ba-widget--${theme}`]}
+  data-ba-widget={id}
+  data-ba-theme={theme}
+  data-ba-preserve={preserveSplitOnSwitch ? 'true' : 'false'}
+  data-ba-pairs={JSON.stringify(processedPairs)}
+>
+  {(eyebrow || headingHtml || hasDescriptions) && (
+    <div class="ba-header">
+      {(eyebrow || headingHtml) && (
+        <div class="ba-header__titles">
+          {eyebrow && <p class="occhiello">{eyebrow}</p>}
+          {headingHtml && (
+            <h2
+              style="font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4rem); line-height: 1.02"
+              set:html={headingHtml}
+            />
+          )}
+        </div>
+      )}
+      {hasDescriptions && (
+        <p class="ba-desc" data-ba-desc>{first.desc}</p>
+      )}
+    </div>
+  )}
+
+  {processedPairs.length > 1 && (
+    <div role="group" aria-label={groupLabel} class="ba-tabs">
+      {processedPairs.map((pair, idx) => (
+        <button
+          type="button"
+          class:list={['ba-tab', { 'is-active': idx === 0 }]}
+          data-ba-tab={idx}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          {pair.label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class:list={['ba-stage-wrap', { 'ba-stage-wrap--framed': framed }]}>
+    <div
+      class="ba-legend"
+      data-ba-legend
+      style={`max-width: ${first.maxWidth}`}
+    >
+      <span data-ba-left-label>{first.leftLegend}</span>
+      <span>DOPO →</span>
+    </div>
+
+    <div
+      class="ba-stage"
+      data-ba-stage
+      style={`aspect-ratio: ${first.ratio}; max-width: ${first.maxWidth}`}
+    >
+      <picture class="ba-picture">
+        <source
+          type="image/avif"
+          data-ba-post-avif
+          srcset={first.postAvifSrcSet}
+          sizes={first.sizes}
+        />
+        <source
+          type="image/webp"
+          data-ba-post-webp
+          srcset={first.postWebpSrcSet}
+          sizes={first.sizes}
+        />
+        <img
+          data-ba-post
+          src={first.postSrc}
+          srcset={first.postWebpSrcSet}
+          sizes={first.sizes}
+          width={first.postWidth}
+          height={first.postHeight}
+          alt={first.altPost}
+          loading="lazy"
+          decoding="async"
+          class="ba-img"
+        />
+      </picture>
+
+      <picture class="ba-picture">
+        <source
+          type="image/avif"
+          data-ba-pre-avif
+          srcset={first.preAvifSrcSet}
+          sizes={first.sizes}
+        />
+        <source
+          type="image/webp"
+          data-ba-pre-webp
+          srcset={first.preWebpSrcSet}
+          sizes={first.sizes}
+        />
+        <img
+          data-ba-pre
+          src={first.preSrc}
+          srcset={first.preWebpSrcSet}
+          sizes={first.sizes}
+          width={first.preWidth}
+          height={first.preHeight}
+          alt={first.altPre}
+          loading="lazy"
+          decoding="async"
+          class="ba-img ba-img--pre"
+        />
+      </picture>
+
+      <span data-ba-line aria-hidden="true" class="ba-divider"></span>
+      <span data-ba-line aria-hidden="true" class="ba-knob">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#1A1A18"
+          stroke-width="2"
+          stroke-linecap="square"
+          aria-hidden="true"
+        >
+          <polyline points="9,6 3,12 9,18" />
+          <polyline points="15,6 21,12 15,18" />
+        </svg>
+      </span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="50"
+        aria-label={rangeLabel}
+        aria-valuetext={`50% ${initialLeftClean}, 50% dopo`}
+        class="ba-range"
+        data-ba-range
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  function initBeforeAfterWidgets() {
+    document.querySelectorAll<HTMLElement>('[data-ba-widget]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const pairsRaw = root.dataset.baPairs;
+      if (!pairsRaw) return;
+      const pairs = JSON.parse(pairsRaw);
+      const preserveSplit = root.dataset.baPreserve === 'true';
+
+      const stage = root.querySelector<HTMLElement>('[data-ba-stage]');
+      const range = root.querySelector<HTMLInputElement>('[data-ba-range]');
+      const preImg = root.querySelector<HTMLImageElement>('[data-ba-pre]');
+      const postImg = root.querySelector<HTMLImageElement>('[data-ba-post]');
+      const preAvif = root.querySelector<HTMLSourceElement>('[data-ba-pre-avif]');
+      const preWebp = root.querySelector<HTMLSourceElement>('[data-ba-pre-webp]');
+      const postAvif = root.querySelector<HTMLSourceElement>('[data-ba-post-avif]');
+      const postWebp = root.querySelector<HTMLSourceElement>('[data-ba-post-webp]');
+      const lines = root.querySelectorAll<HTMLElement>('[data-ba-line]');
+      const descEl = root.querySelector<HTMLElement>('[data-ba-desc]');
+      const legendEl = root.querySelector<HTMLElement>('[data-ba-legend]');
+      const leftLabelEl = root.querySelector<HTMLElement>('[data-ba-left-label]');
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ba-tab]'));
+
+      if (!stage || !range || !preImg || !postImg) return;
+
+      let activeLeftLegend = (leftLabelEl?.textContent || '← PRIMA')
+        .replace(/^←\s*/, '')
+        .trim()
+        .toLowerCase();
+
+      const updateClip = () => {
+        const val = Number(range.value);
+        preImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+        lines.forEach((line) => {
+          line.style.left = `${val}%`;
+        });
+        range.setAttribute(
+          'aria-valuetext',
+          `${val}% ${activeLeftLegend}, ${100 - val}% dopo`
+        );
+      };
+
+      range.addEventListener('input', updateClip);
+      updateClip();
+
+      tabs.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+          const item = pairs[index];
+          if (!item) return;
+
+          if (postAvif) {
+            postAvif.srcset = item.postAvifSrcSet;
+            postAvif.sizes = item.sizes;
+          }
+          if (postWebp) {
+            postWebp.srcset = item.postWebpSrcSet;
+            postWebp.sizes = item.sizes;
+          }
+          postImg.src = item.postSrc;
+          postImg.srcset = item.postWebpSrcSet;
+          postImg.sizes = item.sizes;
+          postImg.width = item.postWidth;
+          postImg.height = item.postHeight;
+          postImg.alt = item.altPost;
+
+          if (preAvif) {
+            preAvif.srcset = item.preAvifSrcSet;
+            preAvif.sizes = item.sizes;
+          }
+          if (preWebp) {
+            preWebp.srcset = item.preWebpSrcSet;
+            preWebp.sizes = item.sizes;
+          }
+          preImg.src = item.preSrc;
+          preImg.srcset = item.preWebpSrcSet;
+          preImg.sizes = item.sizes;
+          preImg.width = item.preWidth;
+          preImg.height = item.preHeight;
+          preImg.alt = item.altPre;
+
+          if (descEl) {
+            descEl.textContent = item.desc ?? '';
+          }
+          if (leftLabelEl && item.leftLegend) {
+            leftLabelEl.textContent = item.leftLegend;
+            activeLeftLegend = String(item.leftLegend)
+              .replace(/^←\s*/, '')
+              .trim()
+              .toLowerCase();
+          }
+
+          stage.style.aspectRatio = item.ratio;
+          stage.style.maxWidth = item.maxWidth;
+          if (legendEl) {
+            legendEl.style.maxWidth = item.maxWidth;
+          }
+
+          if (!preserveSplit) {
+            range.value = '50';
+          }
+          updateClip();
+
+          tabs.forEach((t, i) => {
+            const active = i === index;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    });
+  }
+
+  initBeforeAfterWidgets();
+</script>
+
+<style>
+  .ba-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .ba-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .ba-header__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ba-desc {
+    max-width: 460px;
+    min-height: 7rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--testo-su-scuro);
+    text-wrap: pretty;
+  }
+
+  .ba-widget--light .ba-desc {
+    color: var(--testo);
+  }
+
+  .ba-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ba-tab {
+    cursor: pointer;
+    min-height: 44px;
+    padding: 12px 18px;
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ba-widget--dark .ba-tab {
+    border: 2px solid var(--calcestruzzo);
+    color: var(--calcestruzzo);
+  }
+
+  .ba-widget--dark .ba-tab.is-active {
+    background: var(--calcestruzzo);
+    color: var(--grafite);
+  }
+
+  .ba-widget--light .ba-tab {
+    border: 2px solid var(--grafite);
+    color: var(--grafite);
+  }
+
+  .ba-widget--light .ba-tab.is-active {
+    background: var(--grafite);
+    color: var(--bianco);
+  }
+
+  .ba-stage-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ba-stage-wrap--framed {
+    border: 2px solid var(--grafite);
+    padding: 16px;
+  }
+
+  .ba-legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto;
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondario-su-scuro);
+  }
+
+  .ba-widget--light .ba-legend {
+    color: var(--testo-secondario);
+  }
+
+  .ba-stage {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--grafite-2);
+    user-select: none;
+  }
+
+  .ba-widget--light .ba-stage {
+    background: var(--bianco);
+  }
+
+  .ba-picture {
+    display: contents;
+  }
+
+  .ba-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ba-img--pre {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    margin-left: -1px;
+    background: var(--bianco);
+    pointer-events: none;
+  }
+
+  .ba-widget--light .ba-divider {
+    background: var(--grafite);
+  }
+
+  .ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background: var(--bianco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .ba-widget--light .ba-knob {
+    border: 2px solid var(--grafite);
+  }
+
+  .ba-range {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .ba-stage:has(.ba-range:focus-visible) {
+    outline: 3px solid var(--rovere);
+    outline-offset: 4px;
+  }
+
+  .ba-widget--light .ba-stage:has(.ba-range:focus-visible) {
+    outline-color: var(--verde);
+  }
+</style>

@@ -1,0 +1,223 @@
+{
+  "series": "meness",
+  "episode": "01",
+  "slug": "milano-e-cara",
+  "status": "published",
+  "title": "Milano è cara?",
+  "listTitle": "Milano è cara?",
+  "featuredTeaser": "7,6 stipendi per una casa nuova di 70 m². Tanti per l'Italia, pochi per l'Europa: dipende con chi la confronti.",
+  "featuredCover": "../../assets/img/me01_ig_01.jpg",
+  "featuredCoverAlt": "Copertina del post: Milano è cara?",
+  "detail": {
+    "seoTitle": "Milano è cara? · Mēness 01 · Jumis Architettura",
+    "seoDescription": "Milano è cara? Prezzi, affitti e stipendi a confronto con Italia ed Europa: Mēness 01, analisi di mercato di Jumis Architettura.",
+    "seriesEyebrow": "MĒNESS · ANALISI DI MERCATO · EPISODIO 01",
+    "headingHtml": "Milano è <span class=\"kw-rovere\">cara</span>?",
+    "lead": "Domande e risposte sul mercato immobiliare, con Milano al centro e a confronto con l'Italia e le città europee. Solo dati ufficiali, con le fonti in fondo.",
+    "meta": [
+      { "label": "ZONA", "value": "Milano · Italia · Europa" },
+      { "label": "DATI", "value": "2025–2026" },
+      { "label": "REDDITO MILANO", "value": "41.865 € lordi medi" },
+      { "label": "ANALISI", "value": "Jumis Architettura" }
+    ],
+    "sections": [
+      {
+        "type": "kpis",
+        "bg": "calcestruzzo",
+        "items": [
+          { "value": "7,6", "label": "STIPENDI LORDI ANNUI PER UNA CASA NUOVA DI 70 M² A MILANO*", "tone": "verde" },
+          { "value": "4.568 €", "label": "AL M² IL NUOVO A MILANO, 167% DELLA MEDIA ITALIANA", "tone": "grafite" },
+          { "value": "38%", "label": "DEL REDDITO LORDO MEDIO PER L'AFFITTO DI UN 70 M²", "tone": "grafite" },
+          { "value": "+2,4%", "label": "PREZZI IN UN ANNO, CONTRO IL +4,0% ITALIANO", "tone": "grafite" }
+        ],
+        "footnote": "* Elaborazione Jumis su Deloitte e MEF: Deloitte usa lo stipendio medio dei dipendenti, il MEF il reddito di tutti i contribuenti."
+      },
+      {
+        "type": "intro-sign",
+        "bg": "bianco",
+        "eyebrow": "PERCHÉ MĒNESS · IL METODO",
+        "headingHtml": "Ogni numero <span class=\"kw-verde\">con lo stipendio</span>.",
+        "sign": "meness",
+        "paragraphs": [
+          "Mēness, si legge mèe-nes, è la luna lettone: misura il tempo, i mesi e i cicli. Qui misura quelli del mercato immobiliare.",
+          "La regola è una: un prezzo o un affitto si legge sempre con lo stipendio di chi ci vive. Per Milano usiamo il reddito lordo medio dichiarato, 41.865 € (MEF, redditi 2024)."
+        ]
+      },
+      {
+        "type": "qa-chart",
+        "bg": "calcestruzzo",
+        "eyebrow": "DOMANDA 01",
+        "headingHtml": "Quanti stipendi servono per una casa nuova di <span class=\"kw-verde\">70 m²</span>?",
+        "chartVariant": "card",
+        "chartRows": [
+          { "label": "Praga", "valueLabel": "16,9", "widthPercent": 93.9 },
+          { "label": "Atene", "valueLabel": "16,0", "widthPercent": 88.9 },
+          { "label": "Amsterdam", "valueLabel": "14,8", "widthPercent": 82.2 },
+          { "label": "Dublino", "valueLabel": "14,6", "widthPercent": 81.1 },
+          { "label": "Bratislava", "valueLabel": "13,7", "widthPercent": 76.1 },
+          { "label": "Patrasso", "valueLabel": "8,8", "widthPercent": 48.9 },
+          { "label": "Milano*", "valueLabel": "7,6", "widthPercent": 42.2, "tone": "verde", "emphasize": true },
+          { "label": "Manchester", "valueLabel": "5,3", "widthPercent": 29.4 },
+          { "label": "Bergen", "valueLabel": "4,9", "widthPercent": 27.2 },
+          { "label": "Odense", "valueLabel": "4,9", "widthPercent": 27.2 },
+          { "label": "Torino", "valueLabel": "4,7", "widthPercent": 26.1, "tone": "rovere" }
+        ],
+        "chartCaption": "Stipendi lordi annui per 70 m² nuovi. Milano*: elaborazione Jumis su Deloitte e MEF.",
+        "answer": "A Milano 7,6. A Torino 4,7, a Praga 16,9. In 19 città europee su 49 ne servono più di 10.",
+        "source": "FONTE · DELOITTE, PROPERTY INDEX 2026 · MEF, REDDITI 2024"
+      },
+      {
+        "type": "qa-chart",
+        "bg": "bianco",
+        "eyebrow": "DOMANDA 02",
+        "headingHtml": "Il nuovo a Milano <span class=\"kw-terracotta\">è caro</span>?",
+        "chartVariant": "outlined",
+        "chartRows": [
+          { "label": "Monaco", "valueLabel": "11.200 €", "widthPercent": 93.3 },
+          { "label": "Lussemburgo", "valueLabel": "10.567 €", "widthPercent": 88.1 },
+          { "label": "Amsterdam", "valueLabel": "8.650 €", "widthPercent": 72.1 },
+          { "label": "Barcellona", "valueLabel": "8.037 €", "widthPercent": 67.0 },
+          { "label": "Amburgo", "valueLabel": "7.700 €", "widthPercent": 64.2 },
+          { "label": "Berlino", "valueLabel": "7.500 €", "widthPercent": 62.5 },
+          { "label": "Milano", "valueLabel": "4.568 €", "widthPercent": 38.1, "tone": "verde", "emphasize": true },
+          { "label": "Media Italia", "valueLabel": "2.734 €", "widthPercent": 22.8, "tone": "rovere" }
+        ],
+        "chartCaption": "Prezzo medio del nuovo, €/m², 2025.",
+        "answer": "Per l'Italia sì: 4.568 €/m², il 167% della media nazionale. Per l'Europa no: meno della metà di Monaco, sotto Berlino e Barcellona.",
+        "source": "FONTE · DELOITTE, PROPERTY INDEX 2026"
+      },
+      {
+        "type": "qa-kpis",
+        "bg": "calcestruzzo",
+        "eyebrow": "DOMANDA 03",
+        "headingHtml": "Il nuovo <span class=\"kw-navy\">sta scendendo</span>?",
+        "items": [
+          { "value": "−3,8%", "label": "PREZZO MEDIO DEL NUOVO NEL 2025", "tone": "grafite" },
+          { "value": "12.250", "label": "ABITAZIONI NUOVE IN VENDITA, IN CALO", "tone": "grafite" },
+          { "value": "< 3.000 €", "label": "AL M² LA CONVENZIONATA IN ARRIVO", "tone": "verde" }
+        ],
+        "answer": "Nella media del 2025 sì, nel valore no: l'offerta di nuovo a Milano è scarsa e in calo. Con la convenzionata in arrivo, sotto i 3.000 €/m², la media potrà scendere ancora per effetto del mix, non perché le case valgano meno.",
+        "source": "FONTE · DELOITTE · SCENARI IMMOBILIARI E ABITARE CO · COMUNE DI MILANO E REDO SGR"
+      },
+      {
+        "type": "qa-chart",
+        "bg": "bianco",
+        "eyebrow": "DOMANDA 04",
+        "headingHtml": "Quanto pesa <span class=\"kw-verde\">l'affitto</span>?",
+        "chartVariant": "outlined",
+        "chartRows": [
+          { "label": "Parigi", "valueLabel": "31,2 €", "widthPercent": 91.8 },
+          { "label": "Barcellona", "valueLabel": "30,9 €", "widthPercent": 90.9 },
+          { "label": "Amsterdam", "valueLabel": "28,7 €", "widthPercent": 84.4 },
+          { "label": "Madrid", "valueLabel": "28,5 €", "widthPercent": 83.8 },
+          { "label": "Monaco", "valueLabel": "24,3 €", "widthPercent": 71.5 },
+          { "label": "Roma", "valueLabel": "19,0 €", "widthPercent": 55.9, "tone": "rovere" },
+          { "label": "Berlino", "valueLabel": "18,9 €", "widthPercent": 55.6 },
+          { "label": "Helsinki", "valueLabel": "18,9 €", "widthPercent": 55.6 },
+          { "label": "Milano", "valueLabel": "18,7 €", "widthPercent": 55.0, "tone": "verde", "emphasize": true },
+          { "label": "Lisbona", "valueLabel": "17,0 €", "widthPercent": 50.0 },
+          { "label": "Atene", "valueLabel": "13,5 €", "widthPercent": 39.7 },
+          { "label": "Torino", "valueLabel": "9,4 €", "widthPercent": 27.6, "tone": "rovere" }
+        ],
+        "chartCaption": "Canone medio, € al m² al mese.",
+        "answer": "Un 70 m² a Milano, al canone medio di 18,7 €/m², vale circa il 38% del reddito lordo medio; ai prezzi degli annunci (22,4 €/m²) il 45%. Atene ha canoni bassi ma una casa nuova costa 16 stipendi: per questo un numero va sempre letto con lo stipendio locale.",
+        "source": "FONTE · DELOITTE, PROPERTY INDEX 2026 · IDEALISTA, III TRIM. 2026 · ELABORAZIONE JUMIS"
+      },
+      {
+        "type": "qa-chart",
+        "bg": "calcestruzzo",
+        "eyebrow": "DOMANDA 05",
+        "headingHtml": "Perché alcune case <span class=\"kw-terracotta\">costano molto di più</span>?",
+        "chartVariant": "card",
+        "chartRows": [
+          { "label": "Centro", "valueLabel": "10.850 €", "widthPercent": 90.4 },
+          { "label": "Semicentro", "valueLabel": "6.350 €", "widthPercent": 52.9 },
+          { "label": "Periferia", "valueLabel": "3.950 €", "widthPercent": 32.9 },
+          { "label": "Da ristrutturare*", "valueLabel": "6.000 €", "widthPercent": 50.0, "tone": "rovere" },
+          { "label": "Ristrutturata*", "valueLabel": "8.000 €", "widthPercent": 66.7, "tone": "verde", "emphasize": true }
+        ],
+        "chartCaption": "Milano, €/m², 2025. * Zona Regina Giovanna–Porta Venezia, Tecnocasa.",
+        "answer": "Perché sono ben servite e rifatte. In centro il prezzo medio è quasi il triplo della periferia. In zona Regina Giovanna–Porta Venezia una casa da ristrutturare parte da 6.000 €/m², una ristrutturata vale circa 8.000.",
+        "source": "FONTE · SCENARI IMMOBILIARI E ABITARE CO, MAGGIO 2026 · TECNOCASA, I SEM. 2025"
+      },
+      {
+        "type": "qa-chart",
+        "bg": "bianco",
+        "eyebrow": "DOMANDA 06",
+        "headingHtml": "Milano <span class=\"kw-navy\">corre ancora</span>?",
+        "chartVariant": "outlined",
+        "chartRows": [
+          { "label": "Torino", "valueLabel": "+8,5%", "widthPercent": 85.0, "tone": "rovere" },
+          { "label": "Roma", "valueLabel": "+6,4%", "widthPercent": 64.0, "tone": "rovere" },
+          { "label": "Italia", "valueLabel": "+4,0%", "widthPercent": 40.0 },
+          { "label": "Milano", "valueLabel": "+2,4%", "widthPercent": 24.0, "tone": "verde", "emphasize": true }
+        ],
+        "chartCaption": "Prezzi delle abitazioni, variazione su un anno, II trimestre 2026.",
+        "answer": "Rallenta: +2,4% in un anno, contro il +4,0% italiano. In dieci anni però l'usato a Milano è salito del 58,6%.",
+        "source": "FONTE · ISTAT, II TRIM. 2026 · TECNOCASA, I SEM. 2026"
+      },
+      {
+        "type": "takeaway",
+        "bg": "verde",
+        "eyebrow": "LO SAPEVI?",
+        "statementHtml": "Se hai un immobile a Milano, o pensi di comprarne uno, sono questi i numeri con cui fare i conti.",
+        "nextTeaser": "NEL PROSSIMO EPISODIO · QUANTO È CRESCIUTA MILANO IN DIECI ANNI?"
+      },
+      {
+        "type": "sources",
+        "bg": "bianco",
+        "eyebrow": "FONTI",
+        "items": [
+          {
+            "text": "Deloitte, Property Index 2026 (dati 2025)",
+            "url": "https://www.deloitte.com/cz-sk/en/Industries/real-estate/research/property-index.html"
+          },
+          {
+            "text": "MEF, dichiarazioni 2025, redditi 2024: Milano, elaborazione F. Mostacci",
+            "url": "https://www.francomostacci.it/wp-content/uploads/2026/05/redditi2024_milano.pdf"
+          },
+          {
+            "text": "Istat, Prezzi delle abitazioni, II trimestre 2026",
+            "url": "https://www.istat.it/comunicato-stampa/prezzi-delle-abitazioni-dati-provvisori-ii-trimestre-2026/"
+          },
+          {
+            "text": "Scenari Immobiliari e Abitare Co, Osservatorio sull'Abitare, maggio 2026 (via MF Milano Finanza)",
+            "url": "https://www.milanofinanza.it/news/sempre-meno-case-di-nuova-costruzione-e-i-prezzi-ne-risentono-come-cambiano-milano-e-roma-202605161214107717"
+          },
+          {
+            "text": "Ufficio Studi Gruppo Tecnocasa, Milano, I semestre 2025",
+            "url": "https://news.tecnocasagroup.it/ufficio-stampa/comunicati-stampa/mercato-nazionale-e-attualita/mercato-immobiliare-milano-isem2025/"
+          },
+          {
+            "text": "Ufficio Studi Gruppo Tecnocasa, I semestre 2026 (via idealista)",
+            "url": "https://www.idealista.it/news/immobiliare/residenziale/2026/10/08/473329-mercato-immobiliare-italiano-milano-in-calo-per-la-prima-volta-le-previsioni-per"
+          },
+          {
+            "text": "idealista, affitti a Milano, III trimestre 2026",
+            "url": "https://www.idealista.it/news/immobiliare/residenziale/2026/10/07/471145-affitti-a-milano-nel-iii-trimestre-2026-la-crescita-rallenta-il-mercato-si"
+          },
+          {
+            "text": "Comune di Milano e Redo Sgr, progetto ex Macello (via Milano Città Stato)",
+            "url": "https://www.milanocittastato.it/news/nuove-case-a-milano-in-arrivo-bilocali-da-500-euro-e-prezzi-sotto-i-3-000-e-mq/"
+          },
+          {
+            "text": "Elaborazioni su Milano: Jumis Architettura (4.568 × 70 / 41.865 = 7,6; 18,7 × 70 × 12 = 15.708 € = 37,5%)"
+          }
+        ]
+      },
+      {
+        "type": "ig-slides",
+        "slides": [
+          { "image": "../../assets/img/me01_ig_01.jpg", "alt": "Mēness 01, slide 1 di 8" },
+          { "image": "../../assets/img/me01_ig_02.jpg", "alt": "Mēness 01, slide 2 di 8" },
+          { "image": "../../assets/img/me01_ig_03.jpg", "alt": "Mēness 01, slide 3 di 8" },
+          { "image": "../../assets/img/me01_ig_04.jpg", "alt": "Mēness 01, slide 4 di 8" },
+          { "image": "../../assets/img/me01_ig_05.jpg", "alt": "Mēness 01, slide 5 di 8" },
+          { "image": "../../assets/img/me01_ig_06.jpg", "alt": "Mēness 01, slide 6 di 8" },
+          { "image": "../../assets/img/me01_ig_07.jpg", "alt": "Mēness 01, slide 7 di 8" },
+          { "image": "../../assets/img/me01_ig_08.jpg", "alt": "Mēness 01, slide 8 di 8" }
+        ]
+      }
+    ]
+  }
+}

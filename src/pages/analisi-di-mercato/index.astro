@@ -1,0 +1,160 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LatvianSign from '../../components/LatvianSign.astro';
+
+const published = (
+  await getCollection('episodi', (e) => e.data.series === 'meness')
+).sort((a, b) => a.data.episode.localeCompare(b.data.episode));
+
+const ep01 = published.find((e) => e.data.episode === '01');
+
+const upcoming = [
+  { episode: '02', title: 'Quanto è cresciuta Milano in dieci anni?' },
+  { episode: '03', title: 'Quanto ci vuole a vendere e affittare a Milano?' },
+  { episode: '04', title: 'Dove costa di più vivere a Milano?' },
+  { episode: '05', title: 'Affittare a Milano rende ancora?' },
+  { episode: '06', title: 'Chi ha comprato dieci anni fa, quanto guadagna oggi?' },
+  { episode: '07', title: 'Quante case sono vuote a Milano?' },
+];
+---
+
+<BaseLayout
+  title="Mēness · Analisi di mercato · Jumis Architettura"
+  description="Mēness, analisi di mercato: domande e risposte sul mercato immobiliare di Milano, ogni numero confrontato con lo stipendio, solo dati ufficiali."
+  navVariant="rubriche"
+  activeRubrica="meness"
+  showContactBanner={true}
+  showFooterBrand={false}
+>
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"
+    >
+      <LatvianSign name="meness" size={180} stroke="#E6E3DD" />
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <p class="occhiello">RUBRICA 04 · ANALISI DI MERCATO</p>
+        <h1 lang="lv" style="font-size: clamp(3rem, 1.5rem + 4.5vw, 5.25rem); line-height: 1">
+          Mēness.
+        </h1>
+        <p style="font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.1em; color: var(--secondario-su-scuro)">
+          SI LEGGE «MÈE-NES»
+        </p>
+        <p style="max-width: 680px; font-size: 1.25rem; line-height: 1.55; color: var(--testo-su-scuro); text-wrap: pretty">
+          La luna lettone: misura il tempo, i mesi e i cicli. Qui misura quelli del mercato immobiliare.
+        </p>
+        <p style="max-width: 680px; font-size: 1.25rem; line-height: 1.55; color: var(--calcestruzzo); text-wrap: pretty">
+          Domande e risposte sul mercato immobiliare, con Milano sempre al centro e a confronto con l'Italia e le città europee.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <p class="occhiello">COME FUNZIONA</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 40px">
+        <div style="border-top: 6px solid var(--verde); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--verde)">01</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Milano sempre dentro</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            In ogni numero e in ogni grafico, a confronto con l'Italia e l'Europa.
+          </p>
+        </div>
+        <div style="border-top: 6px solid var(--verde); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--verde)">02</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Ogni numero con lo stipendio</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            Un prezzo o un affitto si legge con il reddito di chi ci vive. Per Milano: 41.865 € lordi medi.
+          </p>
+        </div>
+        <div style="border-top: 6px solid var(--verde); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--verde)">03</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Solo dati ufficiali</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            Istat, MEF, Deloitte, uffici studi: ogni numero con fonte, periodo e link.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-calcestruzzo">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <p class="occhiello">GLI EPISODI</p>
+
+      {ep01 && (
+        <a
+          href={`/analisi-di-mercato/${ep01.data.slug}/`}
+          style="text-decoration: none; color: var(--grafite); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center"
+        >
+          {ep01.data.featuredCover && (
+            <div style="flex: 0 1 420px; min-width: 0">
+              <Picture
+                src={ep01.data.featuredCover}
+                formats={['avif', 'webp']}
+                widths={[420, 840]}
+                sizes="(max-width: 768px) 100vw, 420px"
+                alt={ep01.data.featuredCoverAlt ?? ep01.data.title}
+                loading="lazy"
+                decoding="async"
+                style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover"
+              />
+            </div>
+          )}
+          <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+            <p style="font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.16em; color: var(--verde)">
+              EPISODIO 01
+            </p>
+            <h2 style="font-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.5rem); line-height: 1.05">
+              {ep01.data.title}
+            </h2>
+            <p class="body-lg">{ep01.data.featuredTeaser}</p>
+            <p style="margin-top: 8px; font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.08em; text-decoration: underline">
+              LEGGI L'EPISODIO →
+            </p>
+          </div>
+        </a>
+      )}
+
+      <div style="display: flex; flex-direction: column; border-top: 6px solid var(--grafite); margin-top: 24px">
+        {published.map((ep) => (
+          <a
+            href={`/analisi-di-mercato/${ep.data.slug}/`}
+            style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--grafite); min-height: 44px"
+          >
+            <span style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--verde); width: 3.75rem">
+              {ep.data.episode}
+            </span>
+            <span style="flex: 1 1 18rem; min-width: 0; font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--grafite)">
+              {ep.data.listTitle ?? ep.data.title}
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+              LEGGI →
+            </span>
+          </a>
+        ))}
+
+        {upcoming.map((up) => (
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--grafite); min-height: 44px">
+            <span style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--testo-secondario); width: 3.75rem">
+              {up.episode}
+            </span>
+            <span style="flex: 1 1 18rem; min-width: 0; font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--testo-secondario)">
+              {up.title}
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+              PROSSIMAMENTE
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <p style="font-size: 1rem; line-height: 1.6; color: var(--testo-secondario)">
+        Grafici completi, dati scaricabili e fonti con i link in ogni episodio.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

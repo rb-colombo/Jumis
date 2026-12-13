@@ -1,0 +1,115 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LatvianSign from '../../components/LatvianSign.astro';
+
+const progetti = (await getCollection('progetti')).sort((a, b) =>
+  a.data.episode.localeCompare(b.data.episode)
+);
+---
+
+<BaseLayout
+  title="Austras koks · Progetti · Jumis Architettura"
+  description="Austras koks: i progetti di ristrutturazione di Jumis Architettura a Milano, dalla sfida iniziale al risultato, con prima e dopo, piante e crediti."
+  navVariant="rubriche"
+  activeRubrica="austras-koks"
+  navCtaMode="home"
+  showContactBanner={true}
+  showFooterBrand={false}
+>
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"
+    >
+      <LatvianSign name="austras" size={180} stroke="#E6E3DD" />
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <p class="occhiello">RUBRICA 01 · PROGETTI</p>
+        <h1 lang="lv" style="font-size: clamp(3rem, 1.5rem + 4.5vw, 5.25rem); line-height: 1">
+          Austras koks.
+        </h1>
+        <p style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--secondario-su-scuro)">
+          si legge àu-stras kuoks
+        </p>
+        <p style="max-width: 640px; font-size: 1.25rem; line-height: 1.55; color: var(--testo-su-scuro); text-wrap: pretty">
+          L'albero di Austra è il custode di ciò che è bello e prezioso, e lega passato, presente e futuro. Qui raccolgo i progetti realizzati, con le schede complete: la casa com'era, il cantiere, cosa abbiamo salvato e com'è oggi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-calcestruzzo">
+    <div
+      class="container"
+      style="padding-top: 80px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px"
+    >
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 6px solid var(--grafite); padding-bottom: 24px">
+        <p class="occhiello">GLI EPISODI</p>
+        <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--testo-secondario)">
+          Le schede degli altri episodi arrivano con l'uscita dei post
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.25rem), 1fr)); gap: 56px 32px">
+        {progetti.map((proj, idx) => {
+          const isPublished = proj.data.status === 'published';
+          const loadingAttr = idx < 3 ? 'eager' : 'lazy';
+          const priorityAttr = idx === 0 ? 'high' : undefined;
+          return isPublished ? (
+            <a
+              href={`/progetti/${proj.data.slug}/`}
+              style="text-decoration: none; color: var(--grafite); display: flex; flex-direction: column; gap: 14px"
+            >
+              <Picture
+                src={proj.data.indexCardImage}
+                formats={['avif', 'webp']}
+                widths={[420, 720, 1067]}
+                sizes="(max-width: 768px) 100vw, 400px"
+                alt={proj.data.indexCardAlt}
+                loading={loadingAttr}
+                fetchpriority={priorityAttr}
+                decoding="async"
+                style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover"
+              />
+              <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; color: var(--verde)">
+                EPISODIO {proj.data.episode}
+              </p>
+              <h2 style="font-size: 1.875rem; line-height: 1.1">{proj.data.title}</h2>
+              <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--testo-secondario)">
+                {proj.data.summaryLine}
+              </p>
+              <p style="font-family: var(--font-mono); font-size: 0.875rem; text-decoration: underline">
+                Scheda completa →
+              </p>
+            </a>
+          ) : (
+            <article style="display: flex; flex-direction: column; gap: 14px">
+              <Picture
+                src={proj.data.indexCardImage}
+                formats={['avif', 'webp']}
+                widths={[420, 720, 1067]}
+                sizes="(max-width: 768px) 100vw, 400px"
+                alt={proj.data.indexCardAlt}
+                loading={loadingAttr}
+                fetchpriority={priorityAttr}
+                decoding="async"
+                style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover"
+              />
+              <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; color: var(--verde)">
+                EPISODIO {proj.data.episode}
+              </p>
+              <h2 style="font-size: 1.875rem; line-height: 1.1">{proj.data.title}</h2>
+              <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--testo-secondario)">
+                {proj.data.summaryLine}
+              </p>
+              <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+                PROSSIMAMENTE
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

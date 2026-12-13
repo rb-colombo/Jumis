@@ -1,0 +1,400 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LatvianSign from '../../components/LatvianSign.astro';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider.astro';
+import BlockCarousel from '../../components/BlockCarousel.astro';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('progetti')).sort((a, b) =>
+    a.data.episode.localeCompare(b.data.episode)
+  );
+  const published = all.filter((p) => p.data.status === 'published');
+
+  return published.map((entry) => {
+    const idx = all.findIndex((p) => p.id === entry.id);
+    const prev = idx > 0 ? all[idx - 1] : undefined;
+    const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+    return {
+      params: { slug: entry.data.slug },
+      props: { entry, prev, next },
+    };
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'progetti'>;
+  prev?: CollectionEntry<'progetti'>;
+  next?: CollectionEntry<'progetti'>;
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data.detail!;
+
+const ogHero = await getImage({
+  src: d.heroImage,
+  width: 1200,
+  format: 'jpg',
+  quality: 82,
+});
+
+const planPairs = [
+  {
+    label: 'PRIMA',
+    preImage: d.drawings.planBefore,
+    postImage: d.drawings.planAfter,
+    altPre: 'Pianta prima dei lavori',
+    altPost: 'Pianta dopo i lavori',
+    ratio: '6 / 5',
+    leftLegend: '← PRIMA',
+  },
+  {
+    label: 'DEMOLIZIONI E COSTRUZIONI',
+    preImage: d.drawings.planDemolitionConstruction,
+    postImage: d.drawings.planAfter,
+    altPre: 'Pianta con demolizioni in giallo e costruzioni in rosso',
+    altPost: 'Pianta dopo i lavori',
+    ratio: '6 / 5',
+    leftLegend: '← DEMOLIZIONI E COSTRUZIONI',
+  },
+];
+
+const projectSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.seoTitle,
+  description: d.seoDescription,
+  image: new URL(ogHero.src, SITE.url).toString(),
+  inLanguage: 'it-IT',
+  creator: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title={d.seoTitle}
+  description={d.seoDescription}
+  navVariant="project-detail"
+  showContactBanner={true}
+  showFooterBrand={false}
+  ogImage={ogHero.src}
+  ogType="article"
+  jsonLd={projectSchema}
+>
+  <!-- Hero Progetto -->
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 72px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between"
+    >
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <LatvianSign name="austras" size={44} stroke="#B89B72" />
+          <p class="occhiello">
+            <span lang="lv">AUSTRAS KOKS</span> · EPISODIO {entry.data.episode}
+          </p>
+        </div>
+        <h1 class="h1-project" set:html={d.headingHtml} />
+        <p style="font-size: 1.3125rem; line-height: 1.5; max-width: 620px; color: var(--testo-su-scuro); text-wrap: pretty">
+          {d.lead}
+        </p>
+      </div>
+
+      <dl class="meta-dl" style="gap: 16px 40px">
+        {d.meta.map((m) => (
+          <div>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <Picture
+      src={d.heroImage}
+      formats={['avif', 'webp']}
+      widths={[640, 1080, 1600]}
+      sizes="100vw"
+      alt={d.heroImageAlt}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      style="width: 100%; max-height: 760px; aspect-ratio: 16 / 9; object-fit: cover"
+    />
+  </section>
+
+  <!-- La sfida -->
+  <section class="section-calcestruzzo">
+    <div
+      class="container"
+      style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end"
+    >
+      <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <p class="occhiello">{d.challenge.eyebrow}</p>
+        <h2 set:html={d.challenge.headingHtml} />
+      </div>
+      <p
+        class="body-lg"
+        style="flex: 1 1 460px; min-width: 0"
+      >
+        {d.challenge.body}
+      </p>
+    </div>
+  </section>
+
+  <!-- Prima e Dopo -->
+  <section id="prima-dopo" class="section-grafite theme-dark">
+    <div class="container">
+      <BeforeAfterSlider
+        id="pairs"
+        theme="dark"
+        eyebrow={d.beforeAfter.eyebrow}
+        headingHtml={d.beforeAfter.headingHtml}
+        groupLabel="Scegli il confronto"
+        rangeLabel="Trascina per confrontare prima e dopo"
+        pairs={d.beforeAfter.pairs}
+      />
+    </div>
+  </section>
+
+  <!-- I Disegni / Piante -->
+  <section id="disegni" class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+        <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <p class="occhiello">{d.drawings.eyebrow}</p>
+          <h2 set:html={d.drawings.headingHtml} />
+        </div>
+        <div style="flex: 1 1 460px; min-width: 0">
+          <ul class="diamond-list" role="list">
+            {d.drawings.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <BeforeAfterSlider
+        id="plan"
+        theme="light"
+        framed={true}
+        preserveSplitOnSwitch={true}
+        groupLabel="Scegli la pianta"
+        rangeLabel="Trascina per confrontare le piante prima e dopo"
+        pairs={planPairs}
+      />
+    </div>
+  </section>
+
+  <!-- Interior Design / Tre Milano -->
+  {d.interiorBlocks && (
+    <section id="tre-milano" class="section-calcestruzzo">
+      <div class="container" style="display: flex; flex-direction: column; gap: 36px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <p class="occhiello">{d.interiorBlocks.eyebrow}</p>
+            <h2 set:html={d.interiorBlocks.headingHtml} />
+          </div>
+          <p style="max-width: 460px; font-size: 1.125rem; line-height: 1.55; color: var(--testo); text-wrap: pretty">
+            {d.interiorBlocks.lead}
+          </p>
+        </div>
+
+        <BlockCarousel slides={d.interiorBlocks.slides} />
+      </div>
+    </section>
+  )}
+
+  <!-- Il Cantiere -->
+  <section id="cantiere" class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <div class="split-2col">
+        <div class="split-2col__left">
+          <p class="occhiello">{d.constructionSite.eyebrow}</p>
+          <h2 set:html={d.constructionSite.headingHtml} />
+        </div>
+        <div class="split-2col__right">
+          <ul class="diamond-list" role="list">
+            {d.constructionSite.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 12px">
+        {d.constructionSite.photos.map((ph) => (
+          <Picture
+            src={ph.image}
+            formats={['avif', 'webp']}
+            widths={[360, 640]}
+            sizes="(max-width: 640px) 50vw, 300px"
+            alt={ph.alt}
+            loading="lazy"
+            decoding="async"
+            style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cosa abbiamo salvato -->
+  {d.preserved && (
+    <section class="section-calcestruzzo">
+      <div
+        class="container"
+        style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center"
+      >
+        <div style="flex: 1 1 520px; min-width: 0">
+          <Picture
+            src={d.preserved.image}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 768px) 100vw, 560px"
+            alt={d.preserved.imageAlt}
+            loading="lazy"
+            decoding="async"
+            style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover"
+          />
+        </div>
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <p class="occhiello">{d.preserved.eyebrow}</p>
+          <h2 set:html={d.preserved.headingHtml} />
+          <p style="font-size: 1.125rem; line-height: 1.6; color: var(--testo); text-wrap: pretty">
+            {d.preserved.body}
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Galleria Le Foto -->
+  <section id="foto" class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"
+    >
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p class="occhiello">{d.gallery.eyebrow}</p>
+        <h2 set:html={d.gallery.headingHtml} />
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--secondario-su-scuro)">
+        {d.gallery.photographerCredit}
+      </p>
+    </div>
+
+    <div class="photo-masonry">
+      {d.gallery.photos.map((ph) => (
+        <div class="photo-masonry__item">
+          <Picture
+            src={ph.image}
+            formats={['avif', 'webp']}
+            widths={[360, 640, 960]}
+            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+            alt={ph.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- In sintesi & Crediti -->
+  <section class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <p class="occhiello">{d.summary.eyebrow}</p>
+          <h2 set:html={d.summary.headingHtml} />
+          <p style="font-size: 1.125rem; line-height: 1.6; color: var(--testo); text-wrap: pretty">
+            {d.summary.body}
+          </p>
+        </div>
+
+        <div
+          style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px"
+        >
+          {d.summary.kpis.map((kpi) => (
+            <div class="kpi-card">
+              <p class="kpi-card__value">{kpi.value}</p>
+              <p class="kpi-card__label">{kpi.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <p class="occhiello">CREDITI</p>
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr)); gap: 24px; border-top: 2px solid var(--grafite); padding-top: 20px"
+        >
+          {d.summary.credits.map((cr) => (
+            <div>
+              <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; color: var(--testo-secondario)">
+                {cr.role}
+              </p>
+              <p style="margin-top: 6px; font-size: 1.125rem">
+                {cr.name === 'Welcome Home' ? (
+                  <span lang="en">{cr.name}</span>
+                ) : (
+                  cr.name
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigazione Progetti -->
+  <nav aria-label="Progetti" class="episode-nav">
+    <div class="episode-nav__inner">
+      {prev && prev.data.status === 'published' ? (
+        <a href={`/progetti/${prev.data.slug}/`}>
+          ← {prev.data.episode} · {prev.data.title.replace(/\.$/, '').toUpperCase()}
+        </a>
+      ) : (
+        <a href="/progetti/">
+          ← TUTTI I PROGETTI DI&nbsp;<span lang="lv">AUSTRAS KOKS</span>
+        </a>
+      )}
+
+      {next ? (
+        next.data.status === 'published' ? (
+          <a href={`/progetti/${next.data.slug}/`}>
+            {next.data.episode} · {next.data.title.replace(/\.$/, '').toUpperCase()} →
+          </a>
+        ) : (
+          <span style="color: var(--testo-secondario)">
+            {next.data.episode} · {next.data.title.replace(/\.$/, '').toUpperCase()} · PROSSIMAMENTE
+          </span>
+        )
+      ) : (
+        <a href="/progetti/">TUTTI I PROGETTI →</a>
+      )}
+    </div>
+  </nav>
+</BaseLayout>
+
+<style>
+  .photo-masonry {
+    padding: 8px 8px 0;
+    columns: 4 300px;
+    column-gap: 8px;
+  }
+
+  .photo-masonry__item {
+    margin: 0 0 8px;
+    break-inside: avoid;
+  }
+
+  .photo-masonry__item :global(img) {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,208 @@
+{
+  "episode": "02",
+  "slug": "la-finestra-ovale",
+  "status": "published",
+  "title": "La finestra ovale.",
+  "zoneShort": "CENTRO STORICO",
+  "summaryLine": "Co-living 190 mq · Centro storico",
+  "homeCardImage": "../../assets/img/ak02_sogg.jpg",
+  "homeCardAlt": "La finestra ovale, Austras koks 02",
+  "indexCardImage": "../../assets/img/ak02_sogg.jpg",
+  "indexCardAlt": "La finestra ovale, Austras koks 02",
+  "detail": {
+    "seoTitle": "La finestra ovale · Austras koks 02 · Jumis Architettura",
+    "seoDescription": "La finestra ovale: 190 mq nel centro storico di Milano trasformati in co-living con 9 camere e 3 bagni. Progetto e direzione lavori Jumis Architettura.",
+    "headingHtml": "La finestra <span class=\"kw-rovere\">ovale</span>.",
+    "lead": "190 mq nel centro storico di Milano, ripensati come co-living.",
+    "meta": [
+      { "label": "ZONA", "value": "Centro storico, Milano" },
+      { "label": "TIPOLOGIA", "value": "Co-living, 190 mq" },
+      { "label": "CANTIERE", "value": "4 mesi" },
+      { "label": "RUOLO", "value": "Progetto, DL e PM · CILA" }
+    ],
+    "heroImage": "../../assets/img/ak02_sogg.jpg",
+    "heroImageAlt": "Soggiorno comune con il grande tavolo da pranzo, dopo la ristrutturazione",
+    "challenge": {
+      "eyebrow": "LA SFIDA",
+      "headingHtml": "Un palazzo storico, <span class=\"kw-terracotta\">tutti i vincoli del centro</span>.",
+      "body": "Cinque grandi stanze in infilata, due soli bagni, soffitti a 4,5 metri e una pianta a ferro di cavallo attorno a un pozzo luce. L'obiettivo: camere indipendenti, ognuna con il suo accesso, e spazi comuni veri per la vita insieme."
+    },
+    "beforeAfter": {
+      "eyebrow": "PRIMA E DOPO",
+      "headingHtml": "Com'era, <span class=\"kw-rovere\">com'è</span>.",
+      "pairs": [
+        {
+          "label": "LA FINESTRA OVALE",
+          "preImage": "../../assets/img/ak02_ig_oval_pre.jpg",
+          "postImage": "../../assets/img/ak02_oval_post.jpg",
+          "altPre": "Il vecchio bagno con la finestra ovale, prima",
+          "altPost": "La cucina comune con la finestra ovale, dopo",
+          "desc": "La finestra ovale era nascosta tra le piastrelle di un bagno. Nella nuova pianta quel bagno è diventato la cucina di tutti: abbiamo tenuto la finestra e le abbiamo dato la scena.",
+          "ratio": "3 / 2",
+          "maxWidth": "100%"
+        },
+        {
+          "label": "L'INFILATA",
+          "preImage": "../../assets/img/ak02_parq_pre.jpg",
+          "postImage": "../../assets/img/ak02_parq_post.jpg",
+          "altPre": "Le stanze in infilata, prima",
+          "altPost": "Le stanze in infilata con parquet recuperato, dopo",
+          "desc": "Cinque grandi stanze una dentro l'altra. Oggi ogni camera ha il suo accesso e il parquet originale degli anni '50 è tornato a vista.",
+          "ratio": "4 / 5",
+          "maxWidth": "640px"
+        },
+        {
+          "label": "UNA CAMERA",
+          "preImage": "../../assets/img/ak02_cons_pre.jpg",
+          "postImage": "../../assets/img/ak02_cons_post.jpg",
+          "altPre": "Una delle camere durante lo sgombero, prima",
+          "altPost": "La stessa camera arredata e finita, dopo",
+          "desc": "Dallo sgombero alla consegna. Ogni camera ha la stessa struttura: letto, scrivania, armadio e luce naturale; cambiano il colore e le fotografie.",
+          "ratio": "4 / 5",
+          "maxWidth": "640px"
+        }
+      ]
+    },
+    "drawings": {
+      "eyebrow": "I DISEGNI",
+      "headingHtml": "Stesso spazio, <span class=\"kw-navy\">nuova funzione</span>.",
+      "bullets": [
+        "9 camere indipendenti, ognuna con il suo accesso",
+        "3 bagni completi al posto di 2",
+        "cucina, lavanderia, soggiorno e ingresso per la vita in comune",
+        "la finestra ovale di un vecchio bagno oggi illumina la cucina comune"
+      ],
+      "planBefore": "../../assets/img/ak02_pianta_prima.jpg",
+      "planDemolitionConstruction": "../../assets/img/ak02_pianta_gr.jpg",
+      "planAfter": "../../assets/img/ak02_pianta_dopo.jpg"
+    },
+    "interiorBlocks": {
+      "eyebrow": "INTERIOR DESIGN CON RACHELE GUALINO",
+      "headingHtml": "Tre Milano <span class=\"kw-verde\">in una casa</span>.",
+      "lead": "Camere e bagni divisi in tre blocchi, ognuno con una palette della città. Stessa struttura in ogni stanza, per equità tra gli ospiti e ordine nella gestione: cambiano il colore e le fotografie dei quartieri.",
+      "slides": [
+        {
+          "code": "01 · NAVIGLI",
+          "title": "Navigli.",
+          "description": "L'azzurro dei canali la sera e il rosso dell'aperitivo.",
+          "mainImage": "../../assets/img/ak02_nav_c.jpg",
+          "mainAlt": "Camera del blocco Navigli, dopo la ristrutturazione",
+          "moodboardImage": "../../assets/img/ak02_mbc_nav.jpg",
+          "moodboardAlt": "Moodboard colori e materiali del blocco Navigli",
+          "detailImage": "../../assets/img/ak02_ig_nav1.jpg",
+          "detailAlt": "Dettaglio d'arredo del blocco Navigli"
+        },
+        {
+          "code": "02 · COLONNE",
+          "title": "Colonne.",
+          "description": "I toni caldi della pietra di San Lorenzo e del mattone.",
+          "mainImage": "../../assets/img/ak02_col_c.jpg",
+          "mainAlt": "Camera del blocco Colonne, dopo la ristrutturazione",
+          "moodboardImage": "../../assets/img/ak02_mbc_col.jpg",
+          "moodboardAlt": "Moodboard colori e materiali del blocco Colonne",
+          "detailImage": "../../assets/img/ak02_ig_col1.jpg",
+          "detailAlt": "Dettaglio d'arredo del blocco Colonne"
+        },
+        {
+          "code": "03 · BRERA",
+          "title": "Brera.",
+          "description": "Il verde dell'Orto Botanico, il nero grafico e l'ottone.",
+          "mainImage": "../../assets/img/ak02_bre_c.jpg",
+          "mainAlt": "Camera del blocco Brera, dopo la ristrutturazione",
+          "moodboardImage": "../../assets/img/ak02_mbc_bre.jpg",
+          "moodboardAlt": "Moodboard colori e materiali del blocco Brera",
+          "detailImage": "../../assets/img/ak02_ig_bre1.jpg",
+          "detailAlt": "Dettaglio d'arredo del blocco Brera"
+        }
+      ]
+    },
+    "constructionSite": {
+      "eyebrow": "IL CANTIERE",
+      "headingHtml": "Quello che <span class=\"kw-terracotta\">non si vede in foto</span>.",
+      "bullets": [
+        "centro storico e Area C: niente parcheggi né spazio per accantierare, macerie portate a mano per circa 90 metri fino al cortile interno",
+        "lavori solo in orari limitati, per rispettare l'asilo nido confinante e i residenti la sera",
+        "solai sottili: rumore e polvere da gestire con attenzione per i negozi sottostanti",
+        "murature in mattoni pieni da 60 cm in cui aprire le tracce",
+        "impianti elettrico e idraulico rifatti da zero, nuovi radiatori dove servivano",
+        "soffitti a 4,5 metri tinteggiati a spruzzo"
+      ],
+      "photos": [
+        {
+          "image": "../../assets/img/ak02_ig_cant1.jpg",
+          "alt": "Stanze in infilata durante le demolizioni in cantiere"
+        },
+        {
+          "image": "../../assets/img/ak02_ig_cant2.jpg",
+          "alt": "Protezioni dei pavimenti durante la tinteggiatura a spruzzo"
+        },
+        {
+          "image": "../../assets/img/ak02_tracce.jpg",
+          "alt": "Tracce impiantistiche nelle murature in mattoni pieni da 60 cm"
+        },
+        {
+          "image": "../../assets/img/ak02_impianti.jpg",
+          "alt": "Posa dei nuovi impianti idraulici ed elettrici nel bagno"
+        }
+      ]
+    },
+    "preserved": {
+      "eyebrow": "COSA ABBIAMO SALVATO",
+      "headingHtml": "Il parquet <span class=\"kw-navy\">degli anni '50</span>.",
+      "body": "Levigato e recuperato in tutta la casa. Dove si poteva, abbiamo scelto di conservare invece di sostituire.",
+      "image": "../../assets/img/ak02_parq_post.jpg",
+      "imageAlt": "Parquet originale degli anni '50 levigato e recuperato"
+    },
+    "gallery": {
+      "eyebrow": "LE FOTO",
+      "headingHtml": "La casa <span class=\"kw-rovere\">alla consegna</span>.",
+      "photographerCredit": "FOTOGRAFIE ELEONORA STEVANI",
+      "photos": [
+        { "image": "../../assets/img/ak02_cover.jpg", "alt": "Soggiorno comune con tavolo da pranzo e nicchia ad arco" },
+        { "image": "../../assets/img/ak02_sogg.jpg", "alt": "Vista ampia della zona pranzo comune illuminata" },
+        { "image": "../../assets/img/ak02_ig_det3.jpg", "alt": "Dettaglio d'interni e materiali della zona giorno" },
+        { "image": "../../assets/img/ak02_gal1.jpg", "alt": "Scorcio del soggiorno comune e degli arredi su misura" },
+        { "image": "../../assets/img/ak02_sogg2.jpg", "alt": "Zona living condivisa con sedute e illuminazione calda" },
+        { "image": "../../assets/img/ak02_cuc.jpg", "alt": "Cucina comune attrezzata a servizio del co-living" },
+        { "image": "../../assets/img/ak02_nicchie.jpg", "alt": "Nicchie murarie recuperate negli spazi comuni" },
+        { "image": "../../assets/img/ak02_nav_b.jpg", "alt": "Bagno dedicato al blocco Navigli con rivestimenti coordinati" },
+        { "image": "../../assets/img/ak02_ig_det1.jpg", "alt": "Dettaglio cromatico e fotografico in una delle camere" },
+        { "image": "../../assets/img/ak02_gal2.jpg", "alt": "Camera singola indipendente con postazione studio" },
+        { "image": "../../assets/img/ak02_cuc2.jpg", "alt": "Secondo scorcio della cucina comune e dei piani di lavoro" },
+        { "image": "../../assets/img/ak02_col_b.jpg", "alt": "Bagno del blocco Colonne nei toni caldi della pietra" },
+        { "image": "../../assets/img/ak02_gal3.jpg", "alt": "Distribuzione e corridoio di accesso alle camere indipendenti" },
+        { "image": "../../assets/img/ak02_ig_bre2.jpg", "alt": "Dettaglio camera del blocco Brera con finiture in verde e ottone" },
+        { "image": "../../assets/img/ak02_sogg3.jpg", "alt": "Prospettiva del soggiorno verso l'ingresso comune" },
+        { "image": "../../assets/img/ak02_ig_det4.jpg", "alt": "Particolare costruttivo e cromatico alla consegna" },
+        { "image": "../../assets/img/ak02_gal4.jpg", "alt": "Camera luminosa con parquet anni '50 restaurato" },
+        { "image": "../../assets/img/ak02_bre_b.jpg", "alt": "Bagno completo del blocco Brera" },
+        { "image": "../../assets/img/ak02_oval_post.jpg", "alt": "La finestra ovale valorizzata nella nuova cucina comune" },
+        { "image": "../../assets/img/ak02_ig_det2.jpg", "alt": "Dettaglio d'arredo e illuminazione in camera" },
+        { "image": "../../assets/img/ak02_gal5.jpg", "alt": "Vista d'insieme di una camera arredata alla consegna" },
+        { "image": "../../assets/img/ak02_cons_post.jpg", "alt": "Camera completa con letto, armadio e scrivania" },
+        { "image": "../../assets/img/ak02_ig_nav1.jpg", "alt": "Dettaglio tessile e cromatico del blocco Navigli" },
+        { "image": "../../assets/img/ak02_parq_post.jpg", "alt": "Pavimento in parquet originale levigato a spina" },
+        { "image": "../../assets/img/ak02_ig_col1.jpg", "alt": "Dettaglio camera e fotografia del blocco Colonne" },
+        { "image": "../../assets/img/ak02_ig_bre1.jpg", "alt": "Scorcio d'arredo del blocco Brera" }
+      ]
+    },
+    "summary": {
+      "eyebrow": "IN SINTESI",
+      "headingHtml": "Quattro mesi, <span class=\"kw-navy\">entro il budget</span>.",
+      "body": "Varianti e vincoli hanno allungato il cantiere a 4 mesi. Per recuperare abbiamo fatto lavorare più squadre in parallelo. Tra fine lavori e shooting, arredo e pulizie compresi, meno di due settimane lavorative, entro il budget massimo previsto.",
+      "kpis": [
+        { "value": "190", "label": "MQ" },
+        { "value": "9", "label": "CAMERE INDIPENDENTI" },
+        { "value": "3", "label": "BAGNI, ERANO 2" },
+        { "value": "4", "label": "MESI DI CANTIERE" }
+      ],
+      "credits": [
+        { "role": "PROGETTO, DIREZIONE LAVORI E PM", "name": "Jumis Architettura · arch. Norberto Colombo" },
+        { "role": "IMPRESA EDILE", "name": "Fratelli Cirillo di Attilio Cirillo" },
+        { "role": "INTERIOR DESIGN", "name": "Rachele Gualino" },
+        { "role": "FOTOGRAFIE", "name": "Eleonora Stevani" },
+        { "role": "ASSET E PROPERTY MANAGEMENT", "name": "Welcome Home" }
+      ]
+    }
+  }
+}

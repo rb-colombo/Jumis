@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LatvianSign from '../components/LatvianSign.astro';
+---
+
+<BaseLayout
+  title="Pagina non trovata · Jumis Architettura"
+  description="La pagina cercata non è presente su jumisarchitettura.it."
+  navVariant="rubriche"
+  navCtaMode="home"
+  showContactBanner={true}
+  showFooterBrand={true}
+  noindex={true}
+>
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"
+    >
+      <LatvianSign name="jumis" size={140} stroke="#B89B72" />
+      <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <p class="occhiello">ERRORE 404</p>
+        <h1>
+          Questa pagina <span class="kw-rovere">non c'è</span>.
+        </h1>
+        <p style="font-size: 1.25rem; line-height: 1.55; max-width: 560px; color: var(--testo-su-scuro); text-wrap: pretty">
+          L'indirizzo potrebbe essere cambiato oppure la scheda è ancora in preparazione.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+          <a href="/" class="btn btn--verde">TORNA ALLA HOME</a>
+          <a href="/progetti/" class="btn btn--outline-light">GUARDA I PROGETTI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

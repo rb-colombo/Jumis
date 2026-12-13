@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import archivoLatinWoff2 from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import ibmPlexMonoLatinWoff2 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import Header, { type NavVariant, type ActiveRubrica } from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'it' | 'en-GB';
+  navVariant?: NavVariant;
+  activeRubrica?: ActiveRubrica;
+  navCtaMode?: 'scrivimi' | 'home';
+  showContactBanner?: boolean;
+  showFooterBrand?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  alternateEnPath?: string;
+}
+
+const {
+  title,
+  description,
+  lang = 'it',
+  navVariant = 'home',
+  activeRubrica,
+  navCtaMode = 'scrivimi',
+  showContactBanner = false,
+  showFooterBrand = true,
+  ogImage = '/og-cover.jpg',
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+  alternateEnPath,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+const itPath =
+  lang === 'en-GB'
+    ? Astro.url.pathname.replace(/^\/en(\/|$)/, '/')
+    : Astro.url.pathname;
+const enPath =
+  alternateEnPath ??
+  (lang === 'en-GB'
+    ? Astro.url.pathname
+    : `/en${Astro.url.pathname.startsWith('/') ? Astro.url.pathname : `/${Astro.url.pathname}`}`);
+
+const itUrl = new URL(itPath, SITE.url).toString();
+const enUrl = new URL(enPath, SITE.url).toString();
+
+const firmSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ArchitecturalFirm',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.email,
+  founder: {
+    '@type': 'Person',
+    name: SITE.architectName,
+    jobTitle: 'Architetto',
+  },
+  taxID: SITE.piva,
+  areaServed: {
+    '@type': 'City',
+    name: 'Milano',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Milano',
+    addressRegion: 'MI',
+    addressCountry: 'IT',
+  },
+  sameAs: [SITE.instagramUrl, ...(SITE.linkedinUrl ? [SITE.linkedinUrl] : [])],
+};
+
+const schemas = jsonLd ? [firmSchema, jsonLd] : [firmSchema];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Critical self-hosted WOFF2 font preloads -->
+    <link
+      rel="preload"
+      href={archivoLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={ibmPlexMonoLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        {SITE.features.enableEnglish && (
+          <>
+            <link rel="alternate" hreflang="it-IT" href={itUrl} />
+            <link rel="alternate" hreflang="en-GB" href={enUrl} />
+            <link rel="alternate" hreflang="x-default" href={itUrl} />
+          </>
+        )}
+      </>
+    )}
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1A1A18" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Schema.org Structured Data -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(schemas)}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Salta al contenuto principale</a>
+    <Header
+      variant={navVariant}
+      activeRubrica={activeRubrica}
+      ctaMode={navCtaMode}
+    />
+    <main id="main" tabindex="-1">
+      <slot />
+      {showContactBanner && <ContactBanner />}
+    </main>
+    <Footer showBrandMark={showFooterBrand} />
+
+    {SITE.features.cloudflareAnalyticsToken && (
+      <script
+        defer
+        is:inline
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({
+          token: SITE.features.cloudflareAnalyticsToken,
+        })}
+      />
+    )}
+  </body>
+</html>

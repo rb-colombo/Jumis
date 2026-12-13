@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Informativa Cookie · Jumis Architettura"
+  description="Informativa sull'assenza di cookie di profilazione e tracciamento sul sito jumisarchitettura.it."
+  navVariant="rubriche"
+  navCtaMode="home"
+  showContactBanner={false}
+  showFooterBrand={true}
+>
+  <section class="section-grafite theme-dark">
+    <div class="container" style="padding-top: 72px; padding-bottom: 64px">
+      <p class="occhiello" style="margin-bottom: 16px">DOCUMENTAZIONE LEGALE · LINEE GUIDA GARANTE</p>
+      <h1>
+        Informativa <span class="kw-rovere">cookie</span>.
+      </h1>
+      <p style="margin-top: 20px; font-size: 1.25rem; line-height: 1.55; max-width: 680px; color: var(--testo-su-scuro); text-wrap: pretty">
+        Questo sito è progettato per funzionare senza cookie di profilazione, pubblicitari o di tracciamento.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px; max-width: 960px; margin-left: 0">
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">Nessun banner di consenso necessario</h2>
+        <p class="body-lg">
+          In conformità alle <em>Linee guida cookie e altri strumenti di tracciamento</em> del Garante per la protezione dei dati personali (10 giugno 2021), il sito <strong>{SITE.domain}</strong> non mostra un banner di consenso perché non installa sul dispositivo dell'utente alcun cookie di profilazione, marketing o statistica identificativa di terze parti.
+        </p>
+      </article>
+
+      <div class="kv-table">
+        <div class="kv-row">
+          <span class="kv-row__key">COOKIE PROFILAZIONE</span>
+          <span class="kv-row__val">Nessuno (0)</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__key">FONT TIPOGRAFICI</span>
+          <span class="kv-row__val">Ospitati localmente (nessuna chiamata a Google Fonts)</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__key">STATISTICHE</span>
+          <span class="kv-row__val">
+            Metriche aggregate prive di cookie e prive di fingerprinting (Cloudflare Web Analytics / log edge anonimizzati)
+          </span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__key">LINK ESTERNI</span>
+          <span class="kv-row__val">
+            Eventuali collegamenti a Instagram, LinkedIn o fonti istituzionali aprono i rispettivi siti solo su clic esplicito dell'utente
+          </span>
+        </div>
+      </div>
+
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 1.75rem">Per maggiori informazioni</h2>
+        <p class="body-lg">
+          Per i dettagli sul trattamento dei dati inviati volontariamente tramite il modulo di contatto consulta l'<a href="/privacy/">Informativa Privacy</a> oppure scrivi a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

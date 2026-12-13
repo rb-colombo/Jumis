@@ -1,0 +1,639 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LatvianSign, { type SignName } from './LatvianSign.astro';
+import BarChart from './BarChart.astro';
+import { SITE } from '../config/site';
+
+interface Props {
+  entry: CollectionEntry<'episodi'>;
+  seriesLabel: string;
+  seriesPath: string;
+  seriesSign: SignName;
+  activeRubrica: 'krupitis' | 'velns' | 'meness';
+  nextEpisodeText?: string;
+  nextEpisodeHref?: string;
+}
+
+const {
+  entry,
+  seriesLabel,
+  seriesPath,
+  seriesSign,
+  activeRubrica,
+  nextEpisodeText,
+  nextEpisodeHref,
+} = Astro.props;
+
+const detail = entry.data.detail!;
+
+const ogCover = entry.data.featuredCover
+  ? await getImage({
+      src: entry.data.featuredCover,
+      width: 1200,
+      format: 'jpg',
+      quality: 82,
+    })
+  : undefined;
+
+const ogImagePath = ogCover?.src ?? '/og-cover.jpg';
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function tagLatvianTermsHtml(text: string): string {
+  return escapeHtml(text).replace(
+    /\b(Austras koks|Krupītis|KRUPĪTIS|Velns|VELNS|Mēness|MĒNESS|Auseklis|AUSEKLIS|Rīgas Tehniskā universitāte)\b/gu,
+    '<span lang="lv">$1</span>'
+  );
+}
+
+const toneColor = (tone?: string) => {
+  switch (tone) {
+    case 'verde':
+      return 'var(--verde)';
+    case 'terracotta':
+      return 'var(--terracotta)';
+    case 'rovere':
+      return 'var(--rovere)';
+    default:
+      return 'var(--grafite)';
+  }
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: detail.seoTitle,
+  description: detail.seoDescription,
+  image: new URL(ogImagePath, SITE.url).toString(),
+  inLanguage: 'it-IT',
+  author: {
+    '@type': 'Person',
+    name: SITE.architectName,
+  },
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title={detail.seoTitle}
+  description={detail.seoDescription}
+  navVariant="rubriche"
+  activeRubrica={activeRubrica}
+  showContactBanner={true}
+  showFooterBrand={false}
+  ogImage={ogImagePath}
+  ogType="article"
+  jsonLd={articleSchema}
+>
+  <!-- Hero Episodio -->
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between"
+    >
+      <div style="flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <LatvianSign name={seriesSign} size={44} stroke="#B89B72" />
+          <p class="occhiello" set:html={tagLatvianTermsHtml(detail.seriesEyebrow)} />
+        </div>
+        <h1 class="h1-xl" set:html={detail.headingHtml} />
+        <p style="font-size: 1.3125rem; line-height: 1.5; max-width: 680px; color: var(--testo-su-scuro); text-wrap: pretty">
+          {detail.lead}
+        </p>
+      </div>
+
+      <div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+        {detail.heroCallout && (
+          <div style="border-top: 6px solid var(--rovere); padding-top: 16px">
+            <p style="font-weight: 800; font-size: clamp(3rem, 2rem + 3vw, 4.5rem); line-height: 1; color: var(--rovere)">
+              {detail.heroCallout.value}
+            </p>
+            <p style="margin-top: 10px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; line-height: 1.5; color: var(--secondario-su-scuro)">
+              {detail.heroCallout.caption}
+            </p>
+          </div>
+        )}
+        <dl class="meta-dl">
+          {detail.meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sezioni modulari -->
+  {detail.sections.map((sec) => {
+    if (sec.type === 'kpis') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="kpi-grid">
+              {sec.items.map((item) => (
+                <div class="kpi-card">
+                  <p class="kpi-card__value" style={`color: ${toneColor(item.tone)}`}>
+                    {item.value}
+                  </p>
+                  <p class="kpi-card__label">{item.label}</p>
+                </div>
+              ))}
+            </div>
+            {sec.footnote && (
+              <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--testo-secondario)">
+                {sec.footnote}
+              </p>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'intro-sign') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello" set:html={tagLatvianTermsHtml(sec.eyebrow)} />
+                <h2 set:html={sec.headingHtml} />
+                <div>
+                  <LatvianSign name={sec.sign} size={96} stroke="#1A1A18" />
+                </div>
+              </div>
+              <div class="split-2col__right">
+                {sec.paragraphs.map((p) => (
+                  <p class="body-lg" set:html={tagLatvianTermsHtml(p)} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'qa-chart') {
+      const answerToneClass =
+        sec.bg === 'calcestruzzo' ? 'kw-terracotta-sm' : 'kw-terracotta';
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p class="occhiello">{sec.eyebrow}</p>
+              <h2 class="h2-question" set:html={sec.headingHtml} />
+            </div>
+            <div class="split-2col">
+              <div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+                <BarChart
+                  rows={sec.chartRows}
+                  caption={sec.chartCaption}
+                  variant={sec.chartVariant}
+                />
+              </div>
+              <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+                <p
+                  class={answerToneClass}
+                  style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.16em"
+                >
+                  {sec.answerLabel}
+                </p>
+                <p class="body-lg">{sec.answer}</p>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--testo-secondario)">
+                  {sec.source}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'qa-kpis') {
+      const answerToneClass =
+        sec.bg === 'calcestruzzo' ? 'kw-terracotta-sm' : 'kw-terracotta';
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p class="occhiello">{sec.eyebrow}</p>
+              <h2 class="h2-question" set:html={sec.headingHtml} />
+            </div>
+            <div class="kpi-grid">
+              {sec.items.map((item) => (
+                <div class="kpi-card">
+                  <p class="kpi-card__value" style={`color: ${toneColor(item.tone)}`}>
+                    {item.value}
+                  </p>
+                  <p class="kpi-card__label">{item.label}</p>
+                </div>
+              ))}
+            </div>
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p
+                  class={answerToneClass}
+                  style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.16em"
+                >
+                  {sec.answerLabel}
+                </p>
+              </div>
+              <div class="split-2col__right">
+                <p class="body-lg">{sec.answer}</p>
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--testo-secondario)">
+                  {sec.source}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'split-steps-or-kpis') {
+      const numTone = sec.bg === 'calcestruzzo' ? 'var(--terracotta-label)' : 'var(--terracotta)';
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+              </div>
+              <div class="split-2col__right">
+                {sec.paragraphs.map((p) => (
+                  <p class="body-lg">{p}</p>
+                ))}
+                {sec.mutedNote && (
+                  <p style="font-size: 1rem; line-height: 1.6; color: var(--testo-secondario)">
+                    {sec.mutedNote}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {sec.steps && (
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr)); gap: 24px">
+                {sec.steps.map((st) => (
+                  <div style="border-top: 6px solid var(--grafite); padding-top: 16px">
+                    <p style={`font-family: var(--font-mono); font-size: 0.875rem; color: ${numTone}`}>
+                      {st.num}
+                    </p>
+                    <p style="margin-top: 8px; font-weight: 800; font-size: 1.375rem; line-height: 1.25">
+                      {st.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {sec.kpis && (
+              <div class="kpi-grid">
+                {sec.kpis.map((item) => (
+                  <div class="kpi-card">
+                    <p class="kpi-card__value" style={`color: ${toneColor(item.tone)}`}>
+                      {item.value}
+                    </p>
+                    <p class="kpi-card__label">{item.label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {sec.footnote && (
+              <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--testo-secondario)">
+                {sec.footnote}
+              </p>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'split-kv') {
+      const isDark = sec.bg === 'grafite';
+      return (
+        <section class:list={[`section-${sec.bg}`, { 'theme-dark': isDark }]}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+                {sec.lead && (
+                  <p
+                    style={`font-size: 1.125rem; line-height: 1.6; color: ${
+                      isDark ? 'var(--testo-su-scuro)' : 'var(--testo)'
+                    }`}
+                  >
+                    {sec.lead}
+                  </p>
+                )}
+              </div>
+              <div class="split-2col__right">
+                <div class="kv-table">
+                  {sec.rows.map((r) => (
+                    <div class="kv-row">
+                      <span class="kv-row__key">{r.key}</span>
+                      <span class="kv-row__val">{r.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'split-chart') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+                <p style="font-size: 1.125rem; line-height: 1.6; color: var(--testo)">
+                  {sec.lead}
+                </p>
+              </div>
+              <div class="split-2col__right">
+                <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; color: var(--testo-secondario)">
+                  {sec.chartHeading}
+                </p>
+                <BarChart
+                  rows={sec.chartRows}
+                  caption={sec.chartCaption}
+                  variant="plain"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'split-bullets') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+              </div>
+              <div class="split-2col__right">
+                <ul class="diamond-list" role="list">
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'split-numbered') {
+      const numColor =
+        sec.accent === 'verde'
+          ? 'var(--verde)'
+          : sec.bg === 'calcestruzzo'
+            ? 'var(--terracotta-label)'
+            : 'var(--terracotta)';
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+                {sec.lead && (
+                  <p style="font-size: 1.125rem; line-height: 1.6; color: var(--testo)">
+                    {sec.lead}
+                  </p>
+                )}
+              </div>
+              <div class="split-2col__right">
+                <ol class="numbered-list" role="list">
+                  {sec.items.map((item, idx) => (
+                    <li>
+                      <span class="numbered-list__num" style={`color: ${numColor}`}>
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span class="numbered-list__text">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'cost-comparison') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <div class="split-2col">
+              <div class="split-2col__left">
+                <p class="occhiello">{sec.eyebrow}</p>
+                <h2 set:html={sec.headingHtml} />
+              </div>
+              <div class="split-2col__right">
+                <p class="body-lg">{sec.lead}</p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+              <div style="flex: 1 1 300px; min-width: 0; background: var(--bianco); padding: 28px; display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--verde)">
+                <p style="margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.14em; color: var(--verde)">
+                  {sec.compliantCard.tag}
+                </p>
+                {sec.compliantCard.lines.map((line) => (
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 2px solid var(--grafite); font-size: 1.125rem">
+                    <span>{line.label}</span>
+                    <span style="font-family: var(--font-mono)">{line.amount}</span>
+                  </div>
+                ))}
+                <p style="margin-top: 16px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+                  {sec.compliantCard.netLabel}
+                </p>
+                <p style="font-weight: 800; font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); line-height: 1; color: var(--verde)">
+                  {sec.compliantCard.netAmount}
+                </p>
+              </div>
+
+              <div style="flex: 1 1 300px; min-width: 0; background: var(--bianco); padding: 28px; display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--terracotta)">
+                <p style="margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.14em; color: var(--terracotta)">
+                  {sec.informalCard.tag}
+                </p>
+                {sec.informalCard.lines.map((line) => (
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 2px solid var(--grafite); font-size: 1.125rem">
+                    <span>{line.label}</span>
+                    <span style="font-family: var(--font-mono)">{line.amount}</span>
+                  </div>
+                ))}
+                <p style="margin-top: 16px; font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+                  {sec.informalCard.netLabel}
+                </p>
+                <p style="font-weight: 800; font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); line-height: 1; color: var(--terracotta)">
+                  {sec.informalCard.netAmount}
+                </p>
+              </div>
+
+              <div style="flex: 1 1 260px; min-width: 0; background: var(--grafite); color: var(--calcestruzzo); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+                <p style="font-weight: 800; font-size: clamp(2.75rem, 1.9rem + 2.8vw, 4rem); line-height: 1; color: var(--rovere)">
+                  {sec.deltaCard.amount}
+                </p>
+                <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; line-height: 1.5; color: var(--secondario-su-scuro)">
+                  {sec.deltaCard.caption}
+                </p>
+              </div>
+            </div>
+
+            <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; line-height: 1.6; color: var(--testo-secondario)">
+              {sec.footnote}
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'takeaway') {
+      const isGreen = sec.bg === 'verde';
+      return (
+        <section
+          class:list={[
+            `section-${sec.bg}`,
+            isGreen ? 'theme-green' : 'theme-dark',
+          ]}
+        >
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <p class="occhiello">{sec.eyebrow}</p>
+            <p
+              style="font-weight: 800; font-size: clamp(1.875rem, 1.25rem + 2.2vw, 3rem); line-height: 1.15; max-width: 980px; text-wrap: balance"
+              set:html={sec.statementHtml}
+            />
+            {sec.disclaimer && (
+              <p style="font-size: 1rem; line-height: 1.6; color: var(--secondario-su-scuro)">
+                {sec.disclaimer}
+              </p>
+            )}
+            {sec.nextTeaser && (
+              <p style="font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.1em">
+                {sec.nextTeaser}
+              </p>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'sources') {
+      return (
+        <section class={`section-${sec.bg}`}>
+          <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+            <p class="occhiello">{sec.eyebrow}</p>
+            <ol style="margin: 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 10px; font-size: 0.9375rem; line-height: 1.55; color: var(--testo)">
+              {sec.items.map((item) => (
+                <li>
+                  {item.text}
+                  {item.url && (
+                    <>
+                      {' · '}
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="font-family: var(--font-mono); font-size: 0.8125rem"
+                      >
+                        link<span class="sr-only"> ({item.text})</span>
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    }
+
+    if (sec.type === 'ig-slides') {
+      return (
+        <section class="section-grafite theme-dark">
+          <div
+            class="container"
+            style="padding-top: 72px; padding-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"
+          >
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <p class="occhiello">IL POST SU INSTAGRAM</p>
+              <h2 class="h2-question">
+                Le slide, <span class="kw-rovere">una dopo l'altra</span>.
+              </h2>
+            </div>
+            <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--secondario-su-scuro)">
+              SCORRI →
+            </p>
+          </div>
+
+          <div
+            class="ig-strip"
+            tabindex="0"
+            role="region"
+            aria-label="Slide del post Instagram"
+          >
+            {sec.slides.map((sl, idx) => (
+              <div class="ig-strip__item">
+                <Picture
+                  src={sl.image}
+                  formats={['avif', 'webp']}
+                  widths={[300, 600]}
+                  sizes="300px"
+                  alt={sl.alt}
+                  loading="lazy"
+                  fetchpriority={idx > 0 ? 'low' : undefined}
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    return null;
+  })}
+
+  <!-- Navigazione Episodi -->
+  <nav aria-label="Episodi" class="episode-nav">
+    <div class="episode-nav__inner">
+      <a href={seriesPath}>
+        ← TUTTI GLI EPISODI DI&nbsp;<span lang="lv">{seriesLabel}</span>
+      </a>
+      {nextEpisodeText &&
+        (nextEpisodeHref ? (
+          <a href={nextEpisodeHref}>{nextEpisodeText} →</a>
+        ) : (
+          <span style="color: var(--testo-secondario)">
+            {nextEpisodeText} · PROSSIMAMENTE
+          </span>
+        ))}
+    </div>
+  </nav>
+</BaseLayout>

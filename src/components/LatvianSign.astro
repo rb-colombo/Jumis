@@ -1,0 +1,65 @@
+---
+export type SignName = 'jumis' | 'austras' | 'krupitis' | 'auseklis' | 'meness';
+
+interface Props {
+  name: SignName;
+  size?: number;
+  stroke?: string;
+  class?: string;
+}
+
+const {
+  name,
+  size = 44,
+  stroke = 'currentColor',
+  class: className,
+} = Astro.props;
+
+const strokeWidth = name === 'jumis' ? 10 : name === 'auseklis' ? 7 : 8;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  fill="none"
+  stroke={stroke}
+  stroke-width={strokeWidth}
+  stroke-linejoin="miter"
+  stroke-miterlimit="12"
+  stroke-linecap="square"
+  aria-hidden="true"
+  class={className}
+  style="flex: none"
+>
+  {name === 'jumis' && (
+    <>
+      <polyline points="22,92 64,22 86,44" />
+      <polyline points="78,92 36,22 14,44" />
+    </>
+  )}
+  {name === 'austras' && (
+    <>
+      <polyline points="50,88 50,30" />
+      <polyline points="16,52 50,80 84,52" />
+      <polyline points="22,32 50,56 78,32" />
+      <polyline points="30,10 50,30 70,10" />
+      <polyline points="34,98 50,88 66,98" />
+    </>
+  )}
+  {name === 'krupitis' && (
+    <>
+      <polygon points="50,22 70,50 50,78 30,50" />
+      <polyline points="40,36 20,36 20,14" />
+      <polyline points="60,36 80,36 80,14" />
+      <polyline points="40,64 20,64 20,86" />
+      <polyline points="60,64 80,64 80,86" />
+    </>
+  )}
+  {name === 'auseklis' && (
+    <polygon points="50,4 82.53,82.53 4,50 82.53,17.47 50,96 17.47,17.47 96,50 17.47,82.53" />
+  )}
+  {name === 'meness' && (
+    <polygon points="76,8 38,22 24,50 38,78 76,92 56,70 50,50 56,30" />
+  )}
+</svg>

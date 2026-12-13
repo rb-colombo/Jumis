@@ -1,0 +1,25 @@
+---
+interface Props {
+  heading?: string;
+  ctaLabel?: string;
+  href?: string;
+}
+
+const {
+  heading = 'Hai un immobile da valorizzare?',
+  ctaLabel = 'PARTIAMO DA UN SOPRALLUOGO',
+  href = '/#contatti',
+} = Astro.props;
+---
+
+<section class="section-verde theme-green">
+  <div
+    class="container container--compact"
+    style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between"
+  >
+    <h2 style="flex: 1 1 520px; font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem); line-height: 1.05">
+      {heading}
+    </h2>
+    <a href={href} class="btn btn--calcestruzzo">{ctaLabel}</a>
+  </div>
+</section>

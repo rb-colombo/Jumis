@@ -1,0 +1,30 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import EpisodePageView from '../../components/EpisodePageView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'episodi',
+    (e) => e.data.series === 'krupitis' && e.data.status === 'published'
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'episodi'>;
+}
+
+const { entry } = Astro.props;
+---
+
+<EpisodePageView
+  entry={entry}
+  seriesLabel="KRUPĪTIS"
+  seriesPath="/vale-la-spesa/"
+  seriesSign="krupitis"
+  activeRubrica="krupitis"
+  nextEpisodeText="02 · BOILER: TENERE O CAMBIARE?"
+/>

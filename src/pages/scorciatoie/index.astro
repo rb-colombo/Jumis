@@ -1,0 +1,165 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LatvianSign from '../../components/LatvianSign.astro';
+
+const published = (
+  await getCollection('episodi', (e) => e.data.series === 'velns')
+).sort((a, b) => a.data.episode.localeCompare(b.data.episode));
+
+const ep01 = published.find((e) => e.data.episode === '01');
+
+const upcoming = [
+  { episode: '02', title: '«Non preoccuparti, la fattura te la fa»' },
+  { episode: '03', title: '«Le foto le faccio io»' },
+  { episode: '04', title: "«Tanto le sistemo con l'AI»" },
+  { episode: '05', title: '«Boiler vecchio? Massì, tiene»' },
+  { episode: '06', title: '«Piano a gas con il vetro? Massì, è a norma»' },
+  { episode: '07', title: "«L'elettricista è un amico»" },
+  { episode: '08', title: '«Il rilevatore lo compro online a 10 €»' },
+  { episode: '09', title: '«La pratica? Non controlla nessuno»' },
+  { episode: '10', title: '«Il bagno lo rifà mio zio»' },
+  { episode: '11', title: '«La casa la gestisco da solo»' },
+  { episode: '12', title: '«Le pulizie le faccio io nel weekend»' },
+];
+---
+
+<BaseLayout
+  title="Velns · Eh, ma mio cuggino… · Jumis Architettura"
+  description="Velns, eh ma mio cuggino: le scorciatoie in cantiere che costano di più. Storie vere senza nomi, norme e cosa fare invece."
+  navVariant="rubriche"
+  activeRubrica="velns"
+  showContactBanner={true}
+  showFooterBrand={false}
+>
+  <section class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"
+    >
+      <LatvianSign name="auseklis" size={180} stroke="#E6E3DD" />
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <p class="occhiello">RUBRICA 03 · EH, MA MIO CUGGINO…</p>
+        <h1 lang="lv" style="font-size: clamp(3rem, 1.5rem + 4.5vw, 5.25rem); line-height: 1">
+          Velns.
+        </h1>
+        <p style="font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.1em; color: var(--secondario-su-scuro)">
+          SI LEGGE «VÈLNS»
+        </p>
+        <p style="max-width: 680px; font-size: 1.25rem; line-height: 1.55; color: var(--testo-su-scuro); text-wrap: pretty">
+          Il diavolo tonto dei racconti lettoni: inganna, ma chi è più furbo lo batte. Il suo segno è l'<span lang="lv">Auseklis</span>, la stella del mattino a otto punte: la luce che vince il buio.
+        </p>
+        <p style="max-width: 680px; font-size: 1.25rem; line-height: 1.55; color: var(--calcestruzzo); text-wrap: pretty">
+          Le scorciatoie che sembrano un risparmio e costano di più. Storie vere, senza nomi, con le norme, i numeri e cosa fare invece.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-bianco">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <p class="occhiello">COME FUNZIONA</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 40px">
+        <div style="border-top: 6px solid var(--navy); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--navy)">01</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Storie vere, senza nomi</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            Casi visti in cantiere o raccontati da chi li ha vissuti, mai riconoscibili.
+          </p>
+        </div>
+        <div style="border-top: 6px solid var(--navy); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--navy)">02</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Cosa dice la legge</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            Norme, sanzioni e responsabilità, con le fonti verificate e i link.
+          </p>
+        </div>
+        <div style="border-top: 6px solid var(--navy); padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+          <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--navy)">03</p>
+          <h2 style="font-size: 1.5rem; line-height: 1.2">Cosa fare invece</h2>
+          <p style="font-size: 1.0625rem; line-height: 1.6; color: var(--testo)">
+            Le domande da fare prima di firmare e i documenti da pretendere.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-calcestruzzo">
+    <div class="container" style="display: flex; flex-direction: column; gap: 40px">
+      <p class="occhiello">GLI EPISODI</p>
+
+      {ep01 && (
+        <a
+          href={`/scorciatoie/${ep01.data.slug}/`}
+          style="text-decoration: none; color: var(--grafite); display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center"
+        >
+          {ep01.data.featuredCover && (
+            <div style="flex: 0 1 420px; min-width: 0">
+              <Picture
+                src={ep01.data.featuredCover}
+                formats={['avif', 'webp']}
+                widths={[420, 840]}
+                sizes="(max-width: 768px) 100vw, 420px"
+                alt={ep01.data.featuredCoverAlt ?? ep01.data.title}
+                loading="lazy"
+                decoding="async"
+                style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover"
+              />
+            </div>
+          )}
+          <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+            <p style="font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.16em; color: var(--navy)">
+              EPISODIO 01
+            </p>
+            <h2 style="font-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.5rem); line-height: 1.05">
+              {ep01.data.title}
+            </h2>
+            <p class="body-lg">{ep01.data.featuredTeaser}</p>
+            <p style="margin-top: 8px; font-family: var(--font-mono); font-size: 0.9375rem; letter-spacing: 0.08em; text-decoration: underline">
+              LEGGI L'EPISODIO →
+            </p>
+          </div>
+        </a>
+      )}
+
+      <div style="display: flex; flex-direction: column; border-top: 6px solid var(--grafite); margin-top: 24px">
+        {published.map((ep) => (
+          <a
+            href={`/scorciatoie/${ep.data.slug}/`}
+            style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--grafite); min-height: 44px"
+          >
+            <span style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--navy); width: 3.75rem">
+              {ep.data.episode}
+            </span>
+            <span style="flex: 1 1 18rem; min-width: 0; font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--grafite)">
+              {ep.data.listTitle ?? ep.data.title}
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+              LEGGI →
+            </span>
+          </a>
+        ))}
+
+        {upcoming.map((up) => (
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--grafite); min-height: 44px">
+            <span style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--testo-secondario); width: 3.75rem">
+              {up.episode}
+            </span>
+            <span style="flex: 1 1 18rem; min-width: 0; font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--testo-secondario)">
+              {up.title}
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.12em; color: var(--testo-secondario)">
+              PROSSIMAMENTE
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <p style="font-size: 1rem; line-height: 1.6; color: var(--testo-secondario)">
+        Non è una consulenza legale: per il tuo caso senti un professionista.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

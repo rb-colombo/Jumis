@@ -1,0 +1,1227 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LatvianSign from '../components/LatvianSign.astro';
+import FuoriDalCantiere from '../components/FuoriDalCantiere.astro';
+import { SITE, getArchitectFullTitle, getBookingHref } from '../config/site';
+
+import heroImg from '../assets/img/ak02_cover.jpg';
+import ritrattoImg from '../assets/img/ritratto.jpg';
+
+const allProgetti = (await getCollection('progetti')).sort((a, b) =>
+  a.data.episode.localeCompare(b.data.episode)
+);
+
+const architectHeader = `${getArchitectFullTitle().toUpperCase()} · MILANO`;
+const bookingHref = getBookingHref(true);
+const projectsLead = SITE.projectsIntroStat
+  ? `${SITE.projectsIntroStat} Ogni scheda racconta la sfida iniziale, i vincoli, cosa abbiamo salvato e il risultato.`
+  : 'Ogni scheda racconta la sfida iniziale, i vincoli del palazzo, cosa abbiamo salvato e il risultato alla consegna.';
+
+const servizi = [
+  {
+    num: '01',
+    title: 'Progetto e direzione lavori',
+    body: "Rilievo, distribuzione, scelta di finiture e arredi, coordinamento dell'impresa e dei fornitori fino alla consegna.",
+  },
+  {
+    num: '02',
+    title: 'Pratiche edilizie e catastali',
+    body: 'CILA e pratiche al SUE di Milano, aggiornamento della planimetria catastale, verifica di conformità prima di comprare o vendere.',
+  },
+  {
+    num: '03',
+    title: 'Certificazioni energetiche e Legge 10',
+    body: 'APE CENED per vendita e affitto, relazioni Legge 10 per gli interventi su impianti e involucro.',
+  },
+  {
+    num: '04',
+    title: 'Check reddito',
+    body: 'Cosa fare per affittare meglio un immobile: interventi che contano, quelli che si possono evitare, in che ordine.',
+  },
+];
+
+const percorso = [
+  {
+    year: '2014',
+    title: 'Maturità artistica',
+    detailHtml: 'Liceo Artistico Medardo Rosso, Lecco',
+  },
+  {
+    year: '2015 – 2016',
+    title: 'Erasmus+ a Riga',
+    detailHtml:
+      '<span lang="lv">Rīgas Tehniskā universitāte</span>, Lettonia: da qui vengono i segni di <span lang="lv">Jumis</span>',
+  },
+  {
+    year: '2018',
+    title: "Laurea triennale in Progettazione dell'Architettura",
+    detailHtml:
+      "Politecnico di Milano · tesi «La lotta ai cambiamenti climatici applicata all'architettura»",
+  },
+  {
+    year: '2022 – 2024',
+    title: 'Architetto e disegnatore in uno studio tecnico',
+    detailHtml: 'Rilievi, pratiche edilizie (CILAS, SCIA), contabilità e verifiche di cantiere',
+  },
+  {
+    year: '2023',
+    title: 'Ordine degli Architetti di Milano',
+    detailHtml: `Iscrizione n. ${SITE.ordineNumber} · libera professione`,
+  },
+  {
+    year: '2024',
+    title: 'Laurea magistrale in Architettura, Ambiente costruito e Interni',
+    detailHtml:
+      'Politecnico di Milano · tesi «<span lang="en">Simple solutions to complex problems</span>»',
+  },
+  {
+    year: '2024',
+    title: 'Certificatore energetico CENED',
+    detailHtml: 'APE per immobili residenziali e commerciali',
+  },
+  {
+    year: '2024 – OGGI',
+    title: 'Architetto e specialista tecnico real estate',
+    detailHtml:
+      '<span lang="en">Welcome Home</span>: direzione lavori e project management di ristrutturazioni, pratiche e catasto',
+  },
+  {
+    year: '2026',
+    title: 'Nasce Jumis Architettura',
+    detailHtml: 'Progetti, pratiche e direzione lavori sotto un solo segno',
+  },
+];
+---
+
+<BaseLayout
+  title="Jumis Architettura · Milano"
+  description={`Jumis Architettura, ${getArchitectFullTitle()}: ristrutturazioni e valorizzazioni di appartamenti a Milano. Progetto, pratiche edilizie e catastali, APE e direzione lavori.`}
+  navVariant="home"
+  showContactBanner={false}
+  showFooterBrand={true}
+>
+  <!-- Hero -->
+  <section id="top" class="section-grafite theme-dark">
+    <div
+      class="container"
+      style="padding-top: 88px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: stretch"
+    >
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+        <p class="occhiello">{architectHeader}</p>
+        <h1>
+          Ristrutturiamo e <span class="kw-rovere">valorizziamo</span> appartamenti a Milano.
+        </h1>
+        <p style="font-size: 1.3125rem; line-height: 1.5; max-width: 560px; color: var(--testo-su-scuro); text-wrap: pretty">
+          Dal sopralluogo alla consegna delle chiavi: progetto, pratiche edilizie e catastali, certificazioni energetiche, direzione lavori e arredo. Per chi abita la casa e per chi la mette a reddito.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+          <a href={bookingHref} class="btn btn--verde">PRENOTA UN SOPRALLUOGO</a>
+          <a href="#progetti" class="btn btn--outline-light">GUARDA I PROGETTI</a>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 440px; min-width: 0">
+        <Picture
+          src={heroImg}
+          formats={['avif', 'webp']}
+          widths={[520, 800, 1067]}
+          sizes="(max-width: 960px) 100vw, 560px"
+          alt="Soggiorno comune con tavolo da pranzo e nicchia ad arco, dopo la ristrutturazione"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-cover-img"
+        />
+      </div>
+    </div>
+
+    <div class="brand-stripe" aria-hidden="true">
+      <div style="background: var(--calcestruzzo)"></div>
+      <div style="background: var(--rovere)"></div>
+      <div style="background: var(--grafite)"></div>
+      <div style="background: var(--verde)"></div>
+    </div>
+  </section>
+
+  <!-- 01 · SERVIZI -->
+  <section id="servizi" class="section-calcestruzzo">
+    <div class="container container--home">
+      <div class="section-head">
+        <div class="section-head__title">
+          <p class="occhiello">01 · SERVIZI</p>
+          <h2 class="h2-home">
+            Cosa faccio, <span class="kw-terracotta">dall'inizio alla fine</span>.
+          </h2>
+        </div>
+        <p class="section-head__lead" style="max-width: 420px">
+          Un solo riferimento per progetto, carte e cantiere. Il preventivo arriva dopo il sopralluogo, quando so cosa serve davvero.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 0 40px; border-top: 6px solid var(--grafite)">
+        {servizi.map((s) => (
+          <div style="padding: 28px 0 36px; border-bottom: 2px solid var(--grafite); display: flex; flex-direction: column; gap: 12px">
+            <p style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--verde)">
+              {s.num}
+            </p>
+            <h3 style="font-size: 1.625rem; line-height: 1.15">{s.title}</h3>
+            <p style="font-size: 1.0625rem; line-height: 1.55; color: var(--testo)">
+              {s.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · PROGETTI -->
+  <section id="progetti" class="section-grafite theme-dark">
+    <div class="container container--home">
+      <div class="section-head">
+        <div class="section-head__title">
+          <p class="occhiello">02 · PROGETTI</p>
+          <h2 class="h2-home">
+            Prima, cantiere, <span class="kw-rovere">dopo</span>.
+          </h2>
+        </div>
+        <p class="section-head__lead" style="max-width: 440px">{projectsLead}</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 48px 32px">
+        {allProgetti.map((proj) => {
+          const isPublished = proj.data.status === 'published';
+
+          return isPublished ? (
+            <a
+              href={`/progetti/${proj.data.slug}/`}
+              class="project-card project-card--link"
+            >
+              <Picture
+                src={proj.data.homeCardImage}
+                formats={['avif', 'webp']}
+                widths={[420, 720, 1067]}
+                sizes="(max-width: 768px) 100vw, 400px"
+                alt={proj.data.homeCardAlt}
+                loading="lazy"
+                decoding="async"
+                class="project-card__img"
+              />
+              <p class="project-card__eyebrow">
+                <span lang="lv">AUSTRAS KOKS</span> · {proj.data.episode} · {proj.data.zoneShort}
+              </p>
+              <h3 class="project-card__title">{proj.data.title}</h3>
+              <p class="project-card__cta">Scheda completa →</p>
+            </a>
+          ) : (
+            <article class="project-card">
+              <Picture
+                src={proj.data.homeCardImage}
+                formats={['avif', 'webp']}
+                widths={[420, 720, 1067]}
+                sizes="(max-width: 768px) 100vw, 400px"
+                alt={proj.data.homeCardAlt}
+                loading="lazy"
+                decoding="async"
+                class="project-card__img"
+              />
+              <p class="project-card__eyebrow">
+                <span lang="lv">AUSTRAS KOKS</span> · {proj.data.episode} · {proj.data.zoneShort}
+              </p>
+              <h3 class="project-card__title">{proj.data.title}</h3>
+              <p class="project-card__soon">PROSSIMAMENTE</p>
+            </article>
+          );
+        })}
+      </div>
+
+      <div style="margin-top: 56px; display: flex">
+        <a href="/progetti/" class="btn btn--outline-light">TUTTI I PROGETTI →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · RUBRICHE -->
+  <section id="rubriche" class="section-bianco">
+    <div class="container container--home">
+      <div class="section-head">
+        <div class="section-head__title">
+          <p class="occhiello">03 · RUBRICHE</p>
+          <h2 class="h2-home">
+            Quattro linee, <span class="kw-navy">quattro segni</span>.
+          </h2>
+        </div>
+        <p class="section-head__lead">
+          Ogni linea ha un segno della tradizione lettone. Sui social il racconto breve, qui la versione completa.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.875rem), 1fr)); gap: 16px">
+        <a href="/progetti/" class="rubrica-card">
+          <p class="rubrica-card__tag">01 · PROGETTI</p>
+          <div style="margin-top: 12px">
+            <LatvianSign name="austras" size={96} />
+          </div>
+          <h3 class="rubrica-card__title" lang="lv">Austras koks.</h3>
+          <p class="rubrica-card__pron">SI LEGGE «ÀU-STRAS KUOKS»</p>
+          <p class="rubrica-card__body">
+            L'albero di Austra: custode di ciò che è bello e prezioso, lega passato, presente e futuro.
+          </p>
+          <p class="rubrica-card__footer">
+            Sul sito: la scheda completa di ogni progetto, con prima e dopo, piante e crediti.
+          </p>
+          <p class="rubrica-card__first">SCHEDA PUBBLICATA · LA FINESTRA OVALE</p>
+        </a>
+
+        <a href="/vale-la-spesa/" class="rubrica-card">
+          <p class="rubrica-card__tag">02 · VALE LA SPESA?</p>
+          <div style="margin-top: 12px">
+            <LatvianSign name="krupitis" size={96} />
+          </div>
+          <h3 class="rubrica-card__title" lang="lv">Krupītis.</h3>
+          <p class="rubrica-card__pron">SI LEGGE «KRÙ-PII-TIS»</p>
+          <p class="rubrica-card__body">
+            Il rospo: conoscenza e saggezza. Il valore aggiunto di chi sa dove intervenire.
+          </p>
+          <p class="rubrica-card__footer">
+            Sul sito: un intervento alla volta, con forchette di costo, tempi e bonus.
+          </p>
+          <p class="rubrica-card__first">PRIMO EPISODIO · SERRAMENTI NUOVI</p>
+        </a>
+
+        <a href="/scorciatoie/" class="rubrica-card rubrica-card--dark theme-dark">
+          <p class="rubrica-card__tag">03 · EH, MA MIO CUGGINO…</p>
+          <div style="margin-top: 12px">
+            <LatvianSign name="auseklis" size={96} />
+          </div>
+          <h3 class="rubrica-card__title" lang="lv">Velns.</h3>
+          <p class="rubrica-card__pron">SI LEGGE «VÈLNS»</p>
+          <p class="rubrica-card__body">
+            Il diavolo tonto dei racconti lettoni: inganna, ma chi è più furbo lo batte. Il suo segno qui è l'<span lang="lv">Auseklis</span>, la stella del mattino: la luce che vince il buio.
+          </p>
+          <p class="rubrica-card__footer">
+            Sul sito: per ogni scorciatoia, la checklist di cosa pretendere invece.
+          </p>
+          <p class="rubrica-card__first">PRIMO EPISODIO · I SERRAMENTI DAL CUGINO</p>
+        </a>
+
+        <a href="/analisi-di-mercato/" class="rubrica-card">
+          <p class="rubrica-card__tag">04 · ANALISI DI MERCATO</p>
+          <div style="margin-top: 12px">
+            <LatvianSign name="meness" size={96} />
+          </div>
+          <h3 class="rubrica-card__title" lang="lv">Mēness.</h3>
+          <p class="rubrica-card__pron">SI LEGGE «MÈE-NES»</p>
+          <p class="rubrica-card__body">
+            La luna lettone: misura il tempo, i mesi e i cicli. Qui misura quelli del mercato immobiliare.
+          </p>
+          <p class="rubrica-card__footer">
+            Sul sito: grafici completi, mappe per zona di Milano e fonti ufficiali con i link.
+          </p>
+          <p class="rubrica-card__first">PRIMO EPISODIO · MILANO È CARA?</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · COME LAVORO -->
+  <section class="section-bianco">
+    <div class="container container--home">
+      <p class="occhiello" style="margin-bottom: 14px">04 · COME LAVORO</p>
+      <h2 class="h2-home" style="margin-bottom: 48px">
+        Tre passi, <span class="kw-verde">un solo referente</span>.
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; border-top: 6px solid var(--verde); padding-top: 24px">
+          <p style="font-weight: 800; font-size: 3.5rem; line-height: 1; color: var(--verde)">1</p>
+          <h3 style="font-size: 1.5rem">Sopralluogo</h3>
+          <p style="font-size: 1.0625rem; line-height: 1.55; color: var(--testo)">
+            Vediamo la casa insieme, controllo documenti e impianti, capiamo cosa serve e cosa si può evitare.
+          </p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; border-top: 6px solid var(--verde); padding-top: 24px">
+          <p style="font-weight: 800; font-size: 3.5rem; line-height: 1; color: var(--verde)">2</p>
+          <h3 style="font-size: 1.5rem">Progetto e pratiche</h3>
+          <p style="font-size: 1.0625rem; line-height: 1.55; color: var(--testo)">
+            Piante, scelte di finiture e arredi, preventivi delle imprese a confronto, CILA e catasto quando servono.
+          </p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; border-top: 6px solid var(--verde); padding-top: 24px">
+          <p style="font-weight: 800; font-size: 3.5rem; line-height: 1; color: var(--verde)">3</p>
+          <h3 style="font-size: 1.5rem">Cantiere e consegna</h3>
+          <p style="font-size: 1.0625rem; line-height: 1.55; color: var(--testo)">
+            Direzione lavori, coordinamento di impresa e fornitori, chiusura delle pratiche e consegna delle chiavi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CHI SONO -->
+  <section id="chi-sono" class="section-calcestruzzo">
+    <div
+      class="container container--home"
+      style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center"
+    >
+      <div style="flex: 0 1 23.75rem; min-width: 0">
+        <Picture
+          src={ritrattoImg}
+          formats={['avif', 'webp']}
+          widths={[250, 380]}
+          sizes="(max-width: 440px) 100vw, 380px"
+          alt="Ritratto di Norberto Colombo"
+          loading="lazy"
+          decoding="async"
+          style="width: 100%; max-width: 23.75rem; aspect-ratio: 1 / 1; object-fit: cover; background: #CFCBC3"
+        />
+      </div>
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <p class="occhiello">05 · CHI SONO</p>
+        <h2 class="h2-home">
+          Norberto Colombo, <span class="kw-terracotta">architetto</span>.
+        </h2>
+        <p class="body-lg">
+          Lavoro a Milano tra progetto e gestione dei lavori: seguo ristrutturazioni e valorizzazioni di appartamenti per proprietari privati e investitori, con attenzione ai costi, ai tempi e a quello che rende una casa facile da vivere e da affittare. Mi sono formato al Politecnico di Milano, con un anno di Erasmus a Riga.
+        </p>
+        <div style="display: flex; gap: 20px; align-items: flex-start; padding-top: 22px; border-top: 2px solid var(--grafite)">
+          <LatvianSign name="jumis" size={48} stroke="#1A1A18" />
+          <p style="font-size: 1.0625rem; line-height: 1.55; color: var(--testo)">
+            Perché <span lang="lv">Jumis</span>: è il segno lettone dell'abbondanza, che si metteva sui tetti per proteggere la casa e chi la abita. I segni lettoni li ho conosciuti a Riga.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · PERCORSO -->
+  <section id="percorso" class="section-bianco">
+    <div
+      class="container container--home"
+      style="display: flex; flex-wrap: wrap; gap: 48px 64px"
+    >
+      <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <p class="occhiello">06 · PERCORSO</p>
+        <h2 class="h2-home">
+          Da dove <span class="kw-navy">arrivo</span>.
+        </h2>
+        <p style="font-size: 1.125rem; line-height: 1.55; color: var(--testo)">
+          Studi, esperienze all'estero e tappe che hanno portato a <span lang="lv">Jumis</span>.
+        </p>
+      </div>
+
+      <ol
+        role="list"
+        style="flex: 2 1 560px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 6px solid var(--grafite)"
+      >
+        {percorso.map((step) => (
+          <li style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-bottom: 2px solid var(--grafite)">
+            <span style="font-family: var(--font-mono); font-size: 0.9375rem; color: var(--navy); width: 8.75rem">
+              {step.year}
+            </span>
+            <span style="flex: 1 1 18rem; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-weight: 800; font-size: 1.3125rem">{step.title}</span>
+              <span
+                style="font-size: 1rem; color: var(--testo)"
+                set:html={step.detailHtml}
+              />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 · FUORI DAL CANTIERE (attivabile da src/config/site.ts) -->
+  {SITE.features.showFuoriDalCantiere && <FuoriDalCantiere items={[]} />}
+
+  <!-- CONTATTI -->
+  <section id="contatti" class="section-verde theme-green">
+    <div
+      class="container container--home"
+      style="display: flex; flex-wrap: wrap; gap: 56px; justify-content: space-between; align-items: flex-start"
+    >
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <p class="occhiello">PARLIAMONE</p>
+        <h2 style="font-size: clamp(2.375rem, 1.45rem + 3.2vw, 4rem); line-height: 1.04">
+          Hai un immobile da valorizzare?
+        </h2>
+        <p style="font-size: 1.25rem; line-height: 1.5; max-width: 560px; color: var(--testo-su-verde); text-wrap: pretty">
+          Scrivimi due righe sulla casa e su cosa vorresti farne, oppure scegli tu giorno e ora per il sopralluogo.
+        </p>
+
+        {SITE.bookingCalendarUrl && (
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <a
+              href={SITE.bookingCalendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--calcestruzzo"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="8" y1="2" x2="8" y2="7" />
+                <line x1="16" y1="2" x2="16" y2="7" />
+              </svg>
+              PRENOTA UN SOPRALLUOGO
+            </a>
+          </div>
+        )}
+
+        <div class="contact-links">
+          <a href={`mailto:${SITE.email}`} class="contact-links__row">
+            <span>EMAIL</span>
+            <span>{SITE.email}</span>
+          </a>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-links__row"
+          >
+            <span>INSTAGRAM</span>
+            <span>{SITE.instagramHandle}</span>
+          </a>
+          {SITE.linkedinUrl && (
+            <a
+              href={SITE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-links__row"
+            >
+              <span>LINKEDIN</span>
+              <span>{SITE.linkedinLabel}</span>
+            </a>
+          )}
+          <p class="contact-links__row contact-links__row--static">
+            <span>ZONA</span>
+            <span>{SITE.serviceArea}</span>
+          </p>
+        </div>
+      </div>
+
+      <form
+        id="contact-form"
+        action="/api/contact"
+        method="POST"
+        aria-label="Modulo di contatto"
+        class="contact-form"
+      >
+        <p style="font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.16em; color: var(--testo-secondario)">
+          SCRIVIMI DA QUI
+        </p>
+
+        <!-- Honeypot anti-spam -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-website">Non compilare questo campo</label>
+          <input
+            id="cf-website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="cf-nome">NOME E COGNOME</label>
+          <input
+            id="cf-nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="120"
+            aria-invalid="false"
+            data-error="cf-nome-err"
+          />
+          <span id="cf-nome-err" class="form-error">Inserisci nome e cognome.</span>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div class="form-field" style="flex: 1 1 200px; min-width: 0">
+            <label for="cf-email">EMAIL</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              maxlength="160"
+              aria-invalid="false"
+              data-error="cf-email-err"
+            />
+            <span id="cf-email-err" class="form-error">Inserisci un indirizzo email valido.</span>
+          </div>
+          <div class="form-field" style="flex: 1 1 200px; min-width: 0">
+            <label for="cf-tel">
+              TELEFONO <span class="form-optional">(opzionale)</span>
+            </label>
+            <input
+              id="cf-tel"
+              name="telefono"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="40"
+              aria-invalid="false"
+            />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cf-msg">COME POSSO AIUTARTI?</label>
+          <textarea
+            id="cf-msg"
+            name="messaggio"
+            rows="5"
+            required
+            minlength="5"
+            maxlength="4000"
+            aria-invalid="false"
+            data-error="cf-msg-err"
+            placeholder="Zona, metratura, cosa vorresti fare"
+          ></textarea>
+          <span id="cf-msg-err" class="form-error">
+            Scrivi qualche dettaglio sulla tua richiesta (almeno 5 caratteri).
+          </span>
+        </div>
+
+        <div class="form-checkbox-group">
+          <div style="display: flex; gap: 12px; align-items: flex-start">
+            <input
+              id="cf-privacy"
+              name="privacy"
+              type="checkbox"
+              value="accettata"
+              required
+              aria-invalid="false"
+              data-error="cf-privacy-err"
+              class="form-checkbox"
+            />
+            <label
+              for="cf-privacy"
+              style="font-size: 0.9375rem; line-height: 1.5; color: var(--testo)"
+            >
+              Ho letto l'<a href="/privacy/" style="color: var(--grafite)">informativa privacy</a> e acconsento a essere ricontattato.
+            </label>
+          </div>
+          <span id="cf-privacy-err" class="form-error">
+            Conferma la presa visione dell'informativa privacy.
+          </span>
+        </div>
+
+        <button type="submit" class="btn btn--grafite" style="align-self: flex-start; min-height: 48px; padding: 16px 28px">
+          INVIA RICHIESTA
+        </button>
+
+        <div
+          id="contact-field-announcer"
+          aria-live="polite"
+          aria-atomic="true"
+          class="sr-only"
+        ></div>
+
+        <div
+          id="contact-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          class="contact-status"
+        ></div>
+
+        <p style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--testo-secondario)">
+          Rispondo entro {SITE.responseSla}.
+        </p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const statusBox = document.querySelector<HTMLElement>('#contact-status');
+  const fieldAnnouncer = document.querySelector<HTMLElement>(
+    '#contact-field-announcer'
+  );
+
+  if (form && statusBox) {
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+    const EMAIL_STRICT_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const flagged = new WeakSet<Element>();
+    const announced = new WeakSet<Element>();
+    let announceTimer: number | undefined;
+    let announcedField: HTMLElement | null = null;
+
+    const spokenText = (node: Element | null): string => {
+      if (!node) return '';
+      const clone = node.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+
+    const announceFieldError = (
+      control: HTMLInputElement | HTMLTextAreaElement
+    ) => {
+      if (!fieldAnnouncer || !control.dataset.error) return;
+      const errEl = document.getElementById(control.dataset.error);
+      if (!errEl) return;
+      const labelEl = control.labels?.[0] ?? null;
+      const prefix = labelEl ? `${spokenText(labelEl)}: ` : '';
+      window.clearTimeout(announceTimer);
+      fieldAnnouncer.textContent = '';
+      announcedField = control;
+      announceTimer = window.setTimeout(() => {
+        fieldAnnouncer.textContent = `${prefix}${spokenText(errEl)}`;
+      }, 500);
+    };
+
+    const applyCustomConstraints = (
+      control: HTMLInputElement | HTMLTextAreaElement
+    ) => {
+      if (control.name === 'nome') {
+        const trimmed = control.value.trim();
+        if (control.value.length > 0 && trimmed.length < 2) {
+          control.setCustomValidity('Inserisci nome e cognome.');
+        } else {
+          control.setCustomValidity('');
+        }
+      } else if (control.name === 'email') {
+        const trimmed = control.value.trim();
+        if (trimmed.length > 0 && !EMAIL_STRICT_RE.test(trimmed)) {
+          control.setCustomValidity('Inserisci un indirizzo email valido.');
+        } else {
+          control.setCustomValidity('');
+        }
+      } else if (control.name === 'messaggio') {
+        const trimmed = control.value.trim();
+        if (control.value.length > 0 && trimmed.length < 5) {
+          control.setCustomValidity(
+            'Scrivi qualche dettaglio sulla tua richiesta (almeno 5 caratteri).'
+          );
+        } else {
+          control.setCustomValidity('');
+        }
+      }
+    };
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length > 0) {
+        el.setAttribute('aria-describedby', ids.join(' '));
+      } else {
+        el.removeAttribute('aria-describedby');
+      }
+    };
+
+    const syncFieldAria = (
+      target: EventTarget | null,
+      forceFallbackCheck = false,
+      shouldAnnounce = false
+    ) => {
+      if (!(target instanceof HTMLElement)) return;
+      if (!target.matches('input:not([name="website"]), textarea, select')) return;
+      const control = target as HTMLInputElement | HTMLTextAreaElement;
+      applyCustomConstraints(control);
+
+      const isInvalid = supportsUserInvalid
+        ? control.matches(':user-invalid')
+        : forceFallbackCheck && !control.validity.valid;
+
+      if (!supportsUserInvalid && forceFallbackCheck) {
+        control.classList.toggle('user-invalid-fallback', !control.validity.valid);
+      }
+
+      if (isInvalid) {
+        if (shouldAnnounce && !announced.has(control)) {
+          announceFieldError(control);
+          announced.add(control);
+        }
+        control.setAttribute('aria-invalid', 'true');
+        linkError(control, true);
+        flagged.add(control);
+      } else if (flagged.has(control) || control.getAttribute('aria-invalid') !== 'true') {
+        control.setAttribute('aria-invalid', 'false');
+        control.classList.remove('user-invalid-fallback');
+        linkError(control, false);
+        flagged.delete(control);
+        announced.delete(control);
+        if (announcedField === control && fieldAnnouncer) {
+          window.clearTimeout(announceTimer);
+          fieldAnnouncer.textContent = '';
+          announcedField = null;
+        }
+      }
+    };
+
+    form.addEventListener('blur', (e) => syncFieldAria(e.target, true, true), true);
+    form.addEventListener('change', (e) => syncFieldAria(e.target, true, true));
+    form.addEventListener('input', (e) => syncFieldAria(e.target, false, false));
+    form.addEventListener(
+      'invalid',
+      (e) => {
+        if (e.target instanceof Element) {
+          announced.add(e.target);
+        }
+        syncFieldAria(e.target, true, false);
+      },
+      true
+    );
+    form.addEventListener('reset', () => {
+      window.clearTimeout(announceTimer);
+      if (fieldAnnouncer) fieldAnnouncer.textContent = '';
+      announcedField = null;
+      window.setTimeout(() => {
+        form
+          .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+            'input:not([name="website"]), textarea'
+          )
+          .forEach((el) => {
+            el.setCustomValidity('');
+            flagged.delete(el);
+            announced.delete(el);
+            el.classList.remove('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+          });
+      }, 0);
+    });
+
+    // Gestione stato di ritorno eventuale da invio non-JS (303 See Other ?contatto=...)
+    const params = new URLSearchParams(window.location.search);
+    const redirectCode = params.get('contatto');
+    if (redirectCode) {
+      const messages: Record<string, { ok: boolean; text: string }> = {
+        inviato: {
+          ok: true,
+          text: 'Richiesta inviata. Ti risponderò entro 2 giorni lavorativi.',
+        },
+        campi: {
+          ok: false,
+          text: 'Controlla i campi obbligatori del modulo e riprova.',
+        },
+        'troppo-grande': {
+          ok: false,
+          text: 'Il messaggio supera la dimensione massima consentita.',
+        },
+        limite: {
+          ok: false,
+          text: 'Hai inviato troppe richieste ravvicinate. Riprova tra qualche minuto oppure scrivi a info@jumisarchitettura.it.',
+        },
+        'non-attivo': {
+          ok: false,
+          text: 'Il modulo sarà attivo a breve. Nel frattempo scrivi direttamente a info@jumisarchitettura.it.',
+        },
+        errore: {
+          ok: false,
+          text: 'Servizio di recapito temporaneamente non disponibile. Scrivi direttamente a info@jumisarchitettura.it.',
+        },
+        origine: {
+          ok: false,
+          text: 'Sessione non valida. Riprova oppure scrivi a info@jumisarchitettura.it.',
+        },
+      };
+
+      const entry = messages[redirectCode];
+      if (entry) {
+        statusBox.className = entry.ok
+          ? 'contact-status contact-status--ok'
+          : 'contact-status contact-status--err';
+        statusBox.textContent = entry.text;
+      }
+      params.delete('contatto');
+      const cleanQuery = params.toString();
+      const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', cleanUrl);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const controls = Array.from(
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+          'input:not([name="website"]), textarea'
+        )
+      );
+      controls.forEach((ctrl) => applyCustomConstraints(ctrl));
+      if (!form.checkValidity()) {
+        const firstInvalid = controls.find((ctrl) => !ctrl.validity.valid);
+        controls.forEach((ctrl) => {
+          if (!ctrl.validity.valid) {
+            ctrl.classList.add('user-invalid-fallback');
+            ctrl.setAttribute('aria-invalid', 'true');
+            linkError(ctrl, true);
+            flagged.add(ctrl);
+          }
+        });
+        firstInvalid?.focus();
+        return;
+      }
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const originalText = submitBtn?.textContent ?? 'INVIA RICHIESTA';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'INVIO IN CORSO…';
+      }
+      statusBox.className = 'contact-status';
+      statusBox.textContent = '';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+
+        const payload = await response
+          .json<{ message?: string; error?: string }>()
+          .catch((): { message?: string; error?: string } => ({}));
+
+        if (response.ok) {
+          form.reset();
+          statusBox.classList.add('contact-status--ok');
+          statusBox.textContent =
+            payload.message ||
+            'Richiesta inviata correttamente. Ti risponderò al più presto.';
+        } else {
+          statusBox.classList.add('contact-status--err');
+          statusBox.textContent =
+            payload.error ||
+            'Non è stato possibile inviare il modulo al momento. Puoi scrivere direttamente a info@jumisarchitettura.it.';
+        }
+      } catch {
+        statusBox.classList.add('contact-status--err');
+        statusBox.textContent =
+          'Errore di rete durante l’invio. Puoi scrivere direttamente a info@jumisarchitettura.it.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  :global(img.hero-cover-img) {
+    width: 100%;
+    height: 640px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    :global(img.hero-cover-img) {
+      height: 420px;
+    }
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--calcestruzzo);
+    text-decoration: none;
+  }
+
+  .project-card :global(img.project-card__img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .project-card__eyebrow {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    color: var(--rovere);
+  }
+
+  .project-card__title {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .project-card__cta {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.875rem;
+    color: var(--calcestruzzo);
+    text-decoration: underline;
+  }
+
+  .project-card--link:hover .project-card__cta {
+    color: var(--rovere);
+  }
+
+  .project-card__soon {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    color: var(--secondario-su-scuro);
+  }
+
+  .rubrica-card {
+    text-decoration: none;
+    background: var(--calcestruzzo);
+    color: var(--grafite);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 35rem;
+  }
+
+  .rubrica-card:hover:not(:focus-visible) {
+    color: var(--grafite);
+    outline: 3px solid var(--grafite);
+    outline-offset: -3px;
+  }
+
+  .rubrica-card:hover {
+    color: var(--grafite);
+  }
+
+  .rubrica-card--dark {
+    background: var(--grafite);
+    color: var(--calcestruzzo);
+  }
+
+  .rubrica-card--dark:hover:not(:focus-visible) {
+    color: var(--calcestruzzo);
+    outline: 3px solid var(--rovere);
+    outline-offset: -3px;
+  }
+
+  .rubrica-card--dark:hover {
+    color: var(--calcestruzzo);
+  }
+
+  .rubrica-card__tag {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    color: var(--testo-secondario);
+  }
+
+  .rubrica-card--dark .rubrica-card__tag {
+    color: var(--secondario-su-scuro);
+  }
+
+  .rubrica-card__title {
+    margin-top: 8px;
+    font-size: 2.75rem;
+    line-height: 1;
+  }
+
+  .rubrica-card__pron {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    color: var(--testo-secondario);
+  }
+
+  .rubrica-card--dark .rubrica-card__pron {
+    color: var(--secondario-su-scuro);
+  }
+
+  .rubrica-card__body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .rubrica-card__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 2px solid var(--grafite);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--testo-secondario);
+  }
+
+  .rubrica-card--dark .rubrica-card__footer {
+    border-top-color: var(--calcestruzzo);
+    color: var(--secondario-su-scuro);
+  }
+
+  .rubrica-card__first {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--verde);
+  }
+
+  .rubrica-card--dark .rubrica-card__first {
+    color: var(--rovere);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--bianco);
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 1rem;
+    margin-top: 12px;
+    max-width: 520px;
+  }
+
+  .contact-links__row {
+    color: var(--bianco);
+    text-decoration: none;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+
+  .contact-links__row--static {
+    border-bottom: 0;
+  }
+
+  .contact-form {
+    flex: 1 1 460px;
+    min-width: 0;
+    background: var(--calcestruzzo);
+    color: var(--grafite);
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .contact-form {
+      padding: 28px 20px;
+    }
+  }
+
+  .contact-form :focus-visible {
+    outline-color: var(--verde);
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+  }
+
+  .form-optional {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: var(--testo-secondario);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    font: inherit;
+    font-size: max(1rem, 1.0625rem);
+    padding: 14px 16px;
+    border: 2px solid var(--grafite);
+    border-radius: 0;
+    background: var(--bianco);
+    color: var(--grafite);
+    min-height: 48px;
+  }
+
+  .form-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--terracotta);
+  }
+
+  .form-error {
+    display: none;
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--terracotta-label);
+  }
+
+  .form-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) ~ .form-error {
+    display: block;
+  }
+
+  .form-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-checkbox-group:has(.form-checkbox:is(:user-invalid, .user-invalid-fallback)) .form-error {
+    display: block;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+  }
+
+  .form-checkbox {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.125rem 0 0;
+    accent-color: var(--verde);
+    flex: none;
+  }
+
+  .contact-status {
+    padding: 14px 16px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    border-left: 6px solid var(--grafite);
+    background: var(--bianco);
+  }
+
+  .contact-status:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
+  }
+
+  .contact-status--ok {
+    border-left-color: var(--verde);
+  }
+
+  .contact-status--err {
+    border-left-color: var(--terracotta);
+  }
+</style>
